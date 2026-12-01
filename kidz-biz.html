@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kidz Biz | Growing kids' companies</title>
+<meta name="description" content="Kidz Biz helps kids' companies grow. Companies order the services they need, and the work goes to people who are good at it and want paid jobs.">
+<meta name="theme-color" content="#FFD23F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1446; --ink2:#4B4673; --paper:#FFFFFF; --mist:#F0F2FB; --rule:#D9DAEA;
+  --sun:#FFD23F; --tang:#FF7A3D; --sky:#5BB8F5; --gum:#FF8FC0; --grass:#3DBB7A; --stone:#E2E2EA;
+  --line:2.5px solid var(--ink);
+  --display:'Bricolage Grotesque','Arial Black',Impact,system-ui,sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;margin:0 0 .45em;font-weight:800}
+h1{font-size:clamp(2.3rem,5.4vw,4rem)}
+h2{font-size:clamp(1.75rem,3.6vw,2.5rem)}
+h3{font-size:1.25rem}
+h4{font-size:1.05rem;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:inherit;text-underline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:.6em 1em;border-radius:8px;z-index:99}
+.skip:focus{left:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main:focus{outline:none}
+
+/* ---------- Letter blocks (the brand) ---------- */
+.blocks{display:inline-flex;flex-direction:column;gap:.1em}
+.blocks .row{display:flex;gap:.1em}
+.blk{--c:var(--tang);display:inline-grid;place-items:center;width:1.1em;height:1.1em;background:var(--c);
+  border:max(2px,.045em) solid var(--ink);border-radius:.14em;box-shadow:.07em .07em 0 var(--ink);transform:rotate(var(--r,0deg))}
+.blk>span{font:800 .74em/1 var(--display);letter-spacing:0;transform:translateY(.02em)}
+.blocks.inline{flex-direction:row;gap:.28em}
+.logo{display:inline-flex;text-decoration:none;font-size:23px;padding:4px 2px}
+.logo .blk{border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.big-blocks{font-size:clamp(56px,10vw,112px);margin:0 0 26px}
+.big-blocks .row+.row{margin-left:.6em}
+@media (prefers-reduced-motion:no-preference){
+  .big-blocks.drop .blk{animation:drop .7s cubic-bezier(.25,1.5,.45,1) both;animation-delay:calc(var(--i)*75ms + 120ms)}
+  @keyframes drop{from{transform:translateY(-160%) rotate(0deg);opacity:0}60%{opacity:1}to{transform:rotate(var(--r));opacity:1}}
+}
+
+/* ---------- Buttons, pills ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:800 1rem/1.1 var(--body);padding:.85em 1.35em;
+  border:2.5px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);
+  cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s;text-align:center}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--tang)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.small{padding:.5em .95em;font-size:.92rem;box-shadow:2px 2px 0 var(--ink)}
+.btn.small:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn.ghost{box-shadow:none;background:transparent}
+.btn.ghost:hover{transform:none;background:var(--mist)}
+.btn.danger{background:#FFE3E3}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.pill{display:inline-block;font-size:.8rem;font-weight:800;line-height:1.3;padding:.22em .75em;border:2px solid var(--ink);border-radius:999px;background:var(--mist);white-space:nowrap;vertical-align:middle}
+.pill.sun{background:var(--sun)} .pill.sky{background:var(--sky)} .pill.gum{background:var(--gum)}
+.pill.tang{background:var(--tang)} .pill.grass{background:var(--grass)} .pill.grey{background:var(--stone)}
+.pill.white{background:#fff}
+
+/* ---------- Header ---------- */
+.site-head{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.site-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+.site-nav a:not(.btn){font-weight:800;text-decoration:none;padding:.5em .85em;border-radius:999px;display:block}
+.site-nav a:not(.btn):hover{background:var(--mist)}
+.site-nav a[aria-current=page]{background:var(--sun)}
+.site-nav li.nav-cta{margin-left:8px}
+.menu-btn{display:none}
+@media (max-width:820px){
+  .menu-btn{display:inline-flex}
+  .site-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:var(--line);padding:10px 20px 22px}
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;align-items:stretch;gap:4px}
+  .site-nav a:not(.btn){padding:.75em .9em}
+  .site-nav li.nav-cta{margin:8px 0 0}
+  .site-nav li.nav-cta .btn{width:100%}
+}
+
+/* ---------- Home ---------- */
+.hero{background:var(--sun);border-bottom:var(--line);padding:52px 0 64px;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.lead{font-size:1.2rem;font-weight:600;max-width:34em}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.ticket{margin:0;background:#fff;border:var(--line);border-radius:14px;box-shadow:7px 7px 0 var(--ink);padding:22px 24px 20px;transform:rotate(1.5deg);width:100%;max-width:420px;justify-self:end}
+.ticket figcaption{font-weight:800;font-size:.95rem;color:var(--ink2);margin-bottom:10px}
+.t-row{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-weight:700}
+.t-row i{flex:1;border-bottom:2px dotted #B5B2D2;transform:translateY(-5px)}
+.t-head{font-size:1.15rem;border-bottom:var(--line);padding-bottom:12px;margin-bottom:6px;justify-content:space-between}
+.t-total{border-top:2px dashed var(--ink);margin-top:6px;padding-top:12px;font-size:1.12rem}
+.t-total b{background:var(--grass);padding:1px 8px;border:2px solid var(--ink);border-radius:6px}
+.t-note{font-size:.92rem;color:var(--ink2);margin:14px 0 0;font-weight:600}
+
+.sec{padding:76px 0}
+.sec.mist{background:var(--mist);border-bottom:var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head h2{margin:0}
+.sec-head p{max-width:46ch;margin:0;color:var(--ink2);font-weight:600}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.way{border:var(--line);border-radius:22px;padding:32px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+.way.co{background:var(--sky)} .way.tal{background:var(--gum)}
+.way h3{font-size:1.7rem}
+.way p{font-weight:600}
+.way ul{padding-left:1.15em;margin:0 0 26px;flex:1}
+.way li{margin-bottom:8px;font-weight:700}
+.way .btn{align-self:flex-start}
+.way .small-print{font-size:.88rem;margin:14px 0 0;font-weight:700}
+
+.co-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.co-card{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:var(--line);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.co-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.co-logo{aspect-ratio:16/10;display:grid;place-items:center;background:#fff;border-bottom:var(--line);padding:16px}
+.co-logo img{max-width:78%;max-height:100%;object-fit:contain}
+.co-body{padding:16px 18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.co-name{font:800 1.35rem/1.1 var(--display);letter-spacing:-.02em}
+.co-tag{color:var(--ink2);font-weight:600}
+.co-card.join-card{background:transparent;border-style:dashed;box-shadow:none;padding:26px;justify-content:center;gap:10px}
+.co-card.join-card:hover{background:#fff}
+.logo-fallback{display:grid;place-items:center;width:96px;height:96px;border-radius:20px;background:var(--sun);border:var(--line);font:800 2rem var(--display)}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:70px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:50px;height:50px;display:grid;place-items:center;font:800 1.5rem var(--display);background:var(--c);border:var(--line);border-radius:10px;box-shadow:3px 3px 0 var(--ink);transform:rotate(var(--r))}
+.steps h3{margin-bottom:.35em}
+.steps p{color:var(--ink2);font-weight:600;margin:0}
+
+.svc-list{border:var(--line);border-radius:16px;background:#fff;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+.svc{display:grid;grid-template-columns:1fr auto auto;gap:8px 22px;align-items:center;padding:18px 22px;border-bottom:2px solid var(--rule)}
+.svc:last-child{border-bottom:0}
+.svc h3{font-size:1.12rem;margin:0 0 3px}
+.svc p{margin:0;color:var(--ink2);font-size:.96rem;font-weight:600}
+.svc>div:first-child{min-width:0}
+.svc .skill{margin-top:8px}
+.svc .pill{white-space:normal}
+.price{font:800 1.3rem/1 var(--display);white-space:nowrap}
+.more{margin-top:26px}
+
+/* ---------- Company page ---------- */
+.co-hero{background:var(--mist);border-bottom:var(--line);padding:44px 0 48px}
+.co-hero-in{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center}
+.logo-box{background:#fff;border:var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--ink);aspect-ratio:1;display:grid;place-items:center;padding:18px;transform:rotate(-2deg)}
+.logo-box img{max-width:100%;max-height:100%;object-fit:contain}
+.back{font-weight:800;display:inline-block;margin-bottom:12px}
+.tagline{font:600 clamp(1.2rem,2.4vw,1.55rem)/1.25 var(--display);margin-bottom:20px}
+.co-cols{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:start}
+.co-main p{max-width:62ch}
+.callout{background:var(--sun);border:var(--line);border-radius:12px;padding:12px 16px;font-weight:700;display:inline-block}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:6px}
+.product{border:var(--line);border-radius:14px;padding:18px;background:#fff}
+.product .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.product h3{margin:0;font-size:1.15rem}
+.product p{margin:0;color:var(--ink2);font-weight:600;font-size:.95rem}
+.hidden-note{background:var(--stone);border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;display:inline-block;margin-bottom:14px}
+
+/* ---------- Panels, lists, dashboard ---------- */
+.panel{background:#fff;border:var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:24px;margin-bottom:24px}
+.panel>h2,.panel>h3{font-size:1.45rem}
+.panel>p:last-child{margin-bottom:0}
+.empty{color:var(--ink2);font-weight:700;margin:0}
+.dash{padding:36px 0 80px;background:var(--mist);min-height:72vh}
+.dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.dash-head h1{font-size:clamp(2rem,4.4vw,2.9rem);margin:6px 0 0}
+.dash-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px;align-items:start}
+.dash-tabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:96px}
+.dash-tabs a{font-weight:800;text-decoration:none;padding:.7em 1em;border-radius:12px;border:2.5px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dash-tabs a:hover{background:#fff}
+.dash-tabs a[aria-current=page]{background:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.count{background:var(--tang);border:2px solid var(--ink);border-radius:999px;min-width:1.7em;text-align:center;font-size:.8rem;line-height:1.4;padding:0 .45em}
+.role-badge{display:inline-block;font-weight:800;font-size:.9rem;padding:.25em .8em;border:2px solid var(--ink);border-radius:999px;margin:0}
+.role-manager{background:var(--tang)} .role-company{background:var(--sky)} .role-talent{background:var(--gum)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{background:#fff;border:var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font:800 1.9rem/1 var(--display);margin-bottom:6px}
+.stat span{font-weight:700;color:var(--ink2);font-size:.92rem}
+.item{border-top:2px solid var(--rule);padding:18px 0;display:grid;gap:10px}
+.item:first-child{border-top:0;padding-top:4px}
+.item:last-child{padding-bottom:0}
+.item-top{display:flex;justify-content:space-between;gap:10px 16px;align-items:flex-start;flex-wrap:wrap}
+.item h3{font-size:1.12rem;margin:0 0 2px}
+.item p{margin:0}
+.right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meta{color:var(--ink2);font-weight:600;font-size:.93rem}
+.meta a{font-weight:800}
+.note{background:var(--mist);border-left:4px solid var(--ink);padding:8px 12px;border-radius:0 8px 8px 0;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row-id{display:flex;gap:14px;align-items:center}
+.mini-logo{width:54px;height:54px;flex:none;border:2px solid var(--ink);border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;padding:4px}
+.mini-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.mini-logo .logo-fallback{width:100%;height:100%;border:0;border-radius:8px;font-size:1.1rem}
+.applicant{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:14px;border:2px solid var(--ink);border-radius:12px;background:var(--mist);margin-bottom:10px}
+.applicant p{margin:2px 0 0}
+.delivery{background:#E6F7EE;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:600}
+.delivery p{margin:0 0 4px}
+.match{font-weight:800;font-size:.9rem;color:#16683F}
+.section-label{font:800 1.15rem var(--display);margin:30px 0 12px;letter-spacing:-.01em}
+.section-label:first-child{margin-top:0}
+.job-list .item{padding:22px 0}
+
+/* ---------- Forms ---------- */
+label,.label{display:block;font-weight:800;margin:0 0 6px}
+input,textarea,select{width:100%;font:inherit;font-weight:600;padding:.7em .85em;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=file]{padding:.55em;background:var(--mist)}
+textarea{resize:vertical;min-height:90px}
+.field{margin-bottom:18px}
+.hint{font-size:.88rem;color:var(--ink2);font-weight:600;margin:6px 0 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.form-grid .full{grid-column:1/-1}
+.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.inline input{width:auto;flex:1 1 120px;max-width:200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-block;margin:0;font-weight:700}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:.42em .95em;border:2px solid var(--ink);border-radius:999px;cursor:pointer;background:#fff}
+.chip input:checked+span{background:var(--sun);box-shadow:2px 2px 0 var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.check input{width:20px;height:20px;margin:.15em 0 0;flex:none;accent-color:var(--tang)}
+.form-msg:empty{display:none}
+.form-error{background:#FFE3E3;border:2px solid #B3261E;color:#6E120C;border-radius:10px;padding:.65em .9em;font-weight:700;margin-bottom:16px}
+details.add-box{margin-bottom:24px}
+details.add-box>summary{list-style:none;display:inline-flex}
+details.add-box>summary::-webkit-details-marker{display:none}
+details.add-box[open]>summary{margin-bottom:16px}
+.current-logo{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.svc-edit{border-top:2px solid var(--rule);padding:18px 0}
+.svc-edit:first-of-type{border-top:0;padding-top:4px}
+.svc-edit .form-grid{grid-template-columns:2fr 1fr 1.3fr}
+
+/* ---------- Auth ---------- */
+.auth{padding:52px 0 84px;background:var(--mist);min-height:72vh}
+.auth-card{max-width:600px;margin:0 auto}
+.auth-card h1{font-size:clamp(2rem,4.6vw,2.8rem)}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:820px;margin:0 auto}
+.pick{display:flex;flex-direction:column;gap:6px;text-decoration:none;border:var(--line);border-radius:18px;padding:24px;box-shadow:5px 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.pick:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.pick.co{background:var(--sky)} .pick.tal{background:var(--gum)}
+.pick b{font:800 1.5rem/1.1 var(--display)}
+.pick span{font-weight:600}
+.switch{margin-top:18px;font-weight:700}
+.demo{margin-top:26px;padding:18px 20px;border:2px dashed var(--ink);border-radius:14px;background:#fff}
+.demo p{margin:0 0 12px;font-weight:600}
+
+/* ---------- Modal, toast, footer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(26,20,70,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.modal{background:#fff;border:var(--line);border-radius:18px;box-shadow:7px 7px 0 var(--ink);width:min(580px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:28px 26px 26px;position:relative}
+.modal h2{font-size:1.7rem;padding-right:44px}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,180%);visibility:hidden;background:var(--ink);color:#fff;padding:.85em 1.25em;border-radius:12px;font-weight:700;transition:transform .25s ease,visibility 0s linear .25s;z-index:60;max-width:min(520px,92vw);box-shadow:4px 4px 0 var(--tang)}
+#toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .25s ease}
+.site-foot{background:var(--ink);color:#fff;padding:44px 0 36px}
+.foot-in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot-in p{margin:14px 0 0;max-width:34ch;font-weight:600}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:700}
+.site-foot a{color:#fff}
+.site-foot .logo{font-size:26px}
+.site-foot .blk{border-color:#fff;box-shadow:2px 2px 0 rgba(255,255,255,.5)}
+.proto{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:.88rem;opacity:.85}
+.proto p{margin:0}
+
+/* ---------- Super ---------- */
+.super-badge{display:inline-flex;align-items:center;gap:.4em;font:800 .8rem/1.3 var(--body);padding:.22em .8em;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--sun);white-space:nowrap;vertical-align:middle}
+.super-badge::before{content:"";width:.55em;height:.55em;background:var(--sun);transform:rotate(45deg);border-radius:1px;flex:none}
+.co-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.super-band{background:var(--ink);color:#fff;border-bottom:var(--line);padding:76px 0}
+.super-in{display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:center}
+.super-band h2{color:#fff}
+.super-band p{color:#D9D6F2;font-weight:600;max-width:36ch}
+.super-price{display:flex;align-items:baseline;gap:10px;margin:0 0 18px}
+.super-price b{font:800 clamp(3rem,7vw,4.6rem)/1 var(--display);color:var(--sun)}
+.super-price span{font-weight:800}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.perks li{background:#fff;color:var(--ink);border:var(--line);border-radius:14px;padding:16px 18px;box-shadow:4px 4px 0 var(--sun)}
+.perks b{display:block;font:800 1.15rem/1.2 var(--display);margin-bottom:4px}
+.perks span{font-weight:600;color:var(--ink2);font-size:.95rem}
+.btn.sun{background:var(--sun)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.plan{border:var(--line);border-radius:20px;padding:28px;background:#fff;box-shadow:5px 5px 0 var(--ink);margin-bottom:24px}
+.plan.super{background:var(--ink);color:#fff;box-shadow:7px 7px 0 var(--sun)}
+.plan h2{font-size:1.6rem}
+.plan.super h2{color:var(--sun)}
+.plan ul{padding-left:1.15em;margin:0 0 22px}
+.plan li{margin-bottom:12px;font-weight:800}
+.plan .sub{display:block;font-weight:600;opacity:.82;font-size:.93rem}
+.addr{font:800 clamp(1.1rem,3vw,1.45rem)/1.2 var(--display);word-break:break-all;background:var(--mist);border:2px solid var(--ink);border-radius:10px;padding:10px 14px;display:inline-block;margin:0 0 12px}
+.suffix{font-weight:800;word-break:break-all}
+input[type=color]{width:68px;height:46px;padding:4px;cursor:pointer}
+.teaser{background:var(--ink);color:#fff;border-radius:16px;padding:20px 22px;border:var(--line);margin-bottom:24px;box-shadow:4px 4px 0 var(--sun)}
+.teaser p{margin:0 0 12px;font-weight:700}
+.modal ul{padding-left:1.15em}
+.modal li{margin-bottom:8px;font-weight:600}
+
+/* ---------- Mini website for Super companies ---------- */
+.site-mode .site-head,.site-mode .site-foot{display:none}
+.preview-bar{background:var(--ink);color:#fff;font-size:.9rem;font-weight:700;padding:10px 20px;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.preview-bar a{color:var(--sun)}
+.ms{--acc:#FF7A3D;--on:#1A1446;background:#fff}
+.ms-wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.ms-head{border-bottom:1px solid var(--rule);background:#fff;position:sticky;top:0;z-index:10}
+.ms-head-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.ms-brand{display:flex;align-items:center;gap:10px;font:800 1.15rem/1.1 var(--display);letter-spacing:-.01em}
+.ms-brand img{height:42px;width:auto}
+.ms-head nav{display:flex;gap:2px}
+.ms-head nav button{font:700 .95rem var(--body);background:none;border:0;padding:.5em .7em;border-radius:8px;cursor:pointer;color:var(--ink)}
+.ms-head nav button:hover{background:var(--mist)}
+.ms-hero{background:var(--acc);color:var(--on);padding:76px 0}
+.ms-hero-in{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:center}
+.ms-hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem)}
+.ms-hero p{font:600 clamp(1.2rem,2.6vw,1.5rem)/1.3 var(--display);margin-bottom:28px}
+.ms-logo{background:#fff;border-radius:26px;padding:26px;aspect-ratio:1;display:grid;place-items:center;max-width:320px;justify-self:end;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.ms-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.ms-btn{display:inline-flex;font:800 1rem/1.1 var(--body);padding:.85em 1.4em;border-radius:999px;border:2px solid var(--on);background:var(--on);color:var(--acc);cursor:pointer;text-decoration:none}
+.ms-btn.ghost{background:transparent;color:var(--on)}
+.ms-note{background:var(--ink);color:#fff;text-align:center;padding:14px 20px;font-weight:800}
+.ms-sec{padding:66px 0;scroll-margin-top:68px}
+.ms-sec.alt{background:var(--mist)}
+.ms-sec h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+.ms-sec p{max-width:62ch;font-size:1.08rem}
+.ms-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.ms-product{background:#fff;border-radius:16px;padding:22px;border-top:6px solid var(--acc)}
+.ms-product h3{margin:0 0 6px}
+.ms-product .price{display:block;margin-bottom:10px}
+.ms-product p{font-size:1rem;color:var(--ink2);font-weight:600;margin:0}
+.ms-foot{border-top:1px solid var(--rule);padding:26px 0;color:var(--ink2);font-weight:600;font-size:.92rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:44px}
+  .ticket{justify-self:start;transform:rotate(-1deg)}
+  .steps{grid-template-columns:1fr 1fr}
+  .co-cols{grid-template-columns:1fr}
+  .stats,.stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .super-in{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:820px){
+  .dash-grid{grid-template-columns:1fr;gap:18px}
+  .dash-tabs{flex-direction:row;overflow-x:auto;position:static;padding:2px 4px 8px;margin:0 -4px}
+  .dash-tabs a{white-space:nowrap;flex:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .ways{grid-template-columns:1fr}
+  .picker{grid-template-columns:1fr}
+  .co-hero-in{grid-template-columns:1fr;gap:26px}
+  .logo-box{width:170px}
+  .form-grid,.svc-edit .form-grid{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .ms-hero{padding:52px 0}
+  .ms-hero-in{grid-template-columns:1fr;gap:30px}
+  .ms-logo{justify-self:start;max-width:190px;padding:18px}
+  .svc{grid-template-columns:1fr auto;align-items:start;padding:18px}
+  .svc .svc-act{grid-column:1/-1}
+  .sec{padding:56px 0}
+  .way{padding:26px}
+  .panel{padding:20px}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .hero{padding:36px 0 52px}
+  .cta-row .btn{flex:1 1 100%}
+  .ms-head nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="head"></header>
+<main id="main" tabindex="-1"></main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="logo" href="#/" aria-label="Kidz Biz home" id="foot-logo"></a>
+        <p>Kidz Biz helps kids' companies grow, and gives people who are good at something paid work.</p>
+      </div>
+      <ul>
+        <li><a href="#/companies">Companies</a></li>
+        <li><a href="#/services">Services</a></li>
+        <li><a href="#/jobs">Jobs</a></li>
+        <li><a href="#/super">Kidz Biz Super</a></li>
+      </ul>
+      <ul>
+        <li><a href="#/join/company">Join as a company</a></li>
+        <li><a href="#/join/talent">Make a personal profile</a></li>
+        <li><a href="#/signin">Sign in</a></li>
+      </ul>
+    </div>
+    <div class="proto"><p>&copy; <span id="year"></span> Kidz Biz. This is a prototype: accounts, orders and jobs are saved in this browser only.</p></div>
+  </div>
+</footer>
+<div id="modal-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= Storage ================= */
+const KEY='kidzbiz-data-v1', SKEY='kidzbiz-session-v1';
+const mem={};
+const store={
+  get(k){ if(k in mem) return mem[k]; try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); delete mem[k]; return true; }catch(e){ mem[k]=v; return false; } },
+  del(k){ delete mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+const YO_LOGO='data:image/png;base64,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';
+const FOF_LOGO='data:image/png;base64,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';
+
+const SKILLS=['Video','Photography','Design','Drawing','Social media','Writing','Web','Events','Local promotion','Crafts and making','Music','Selling'];
+const CATEGORIES=['Toys and kits','Food and treats','Clubs and classes','Parties and events','Clothing','Books and learning','Other'];
+const ROLE_NAME={manager:'Manager',company:'Company account',talent:'Personal profile'};
+const COLORS=['tang','sun','sky','gum','grass'];
+
+function seed(){
+  const now=Date.now(), day=864e5;
+  return {
+    v:2,
+    settings:{talentShare:75,superPrice:5,domain:'kidzbiz.co.uk'},
+    services:[
+      {id:'s_social',name:'Social media pack',desc:'Six designed posts for Instagram or Facebook, ready to post.',price:45,skill:'Social media'},
+      {id:'s_video',name:'Short promo video',desc:'A 30 to 60 second video for Reels, TikTok or YouTube Shorts.',price:90,skill:'Video'},
+      {id:'s_photo',name:'Product photos',desc:'Ten edited photos of your products on a clean background.',price:50,skill:'Photography'},
+      {id:'s_flyer',name:'Flyer and poster design',desc:'A print-ready A5 flyer and an A3 poster.',price:35,skill:'Design'},
+      {id:'s_leaflet',name:'Leaflet drop',desc:'500 leaflets delivered to homes near you.',price:40,skill:'Local promotion'},
+      {id:'s_event',name:'Event helper',desc:'Someone to help on your stall at a fair, market or school event, up to 4 hours.',price:60,skill:'Events'},
+      {id:'s_words',name:'Shop and product writing',desc:'Product descriptions and website text that sound like you.',price:30,skill:'Writing'},
+      {id:'s_web',name:'Website refresh',desc:'A one-page website, or updates to the one you have.',price:120,skill:'Web',early:true}
+    ],
+    users:[
+      {id:'u_marco',role:'manager',name:'Marco',email:'ceo@kidzbiz.test',password:'manager123',created:now-30*day},
+      {id:'u_yo',role:'company',name:'Yo Create',email:'yocreate@kidzbiz.test',password:'company123',companyId:'c_yocreate',created:now-20*day},
+      {id:'u_fof',role:'company',name:'The Future of Food',email:'futureoffood@kidzbiz.test',password:'company123',companyId:'c_fof',created:now-6*day},
+      {id:'u_jess',role:'talent',name:'Jess Parker',email:'jess@kidzbiz.test',password:'talent123',skills:['Video','Social media'],area:'Marlow',bio:'I film and edit short videos on my phone and laptop, and I run a small baking channel.',sample:true,created:now-12*day},
+      {id:'u_sam',role:'talent',name:'Sam Okafor',email:'sam@kidzbiz.test',password:'talent123',skills:['Design','Drawing','Photography'],area:'High Wycombe',bio:'Self-taught illustrator. I draw characters and design posters for local events.',sample:true,created:now-9*day}
+    ],
+    companies:[
+      {id:'c_yocreate',name:'Yo Create',slug:'yo-create',website:'https://www.yocreate.co.uk',logo:YO_LOGO,
+       tagline:'build it. race it.',category:'Toys and kits',
+       description:'Yo Create makes build-and-race car kits from flat 3D-printed pieces that snap together with no glue or tools.\n\nEvery kit is designed and printed in the UK and comes in its own printed box with instructions.',
+       note:'Pre-orders are open for January.',
+       products:[
+         {name:'Kids Racer',price:'£5',detail:'The Kids Box. 13 pieces that build a chunky push-along car, 150 mm long.'},
+         {name:'Teen Dragster',price:'£12',detail:'The Teen Box. 18 pieces and a rubber-band motor with 3 power settings. Not suitable for children under 3.'}
+       ],
+       contact:'WhatsApp or text +44 7577 762287\ninfo@yocreate.co.uk',
+       status:'live',created:now-20*day,super:{since:now-10*day},site:{sub:'yocreate',color:'#FF7A3D'}},
+      {id:'c_fof',name:'The Future of Food',slug:'the-future-of-food',website:'',logo:FOF_LOGO,
+       tagline:'Healthy tablets that taste like a treat.',category:'Food and treats',
+       description:'The Future of Food makes a tablet that is healthy, but tastes like something unhealthy.\n\nYou get the taste of a treat in something that is good for you.',
+       note:'',products:[],contact:'',
+       status:'live',created:now-6*day,super:null,site:null}
+    ],
+    orders:[
+      {id:'o_1',companyId:'c_yocreate',serviceId:'s_video',serviceName:'Short promo video',price:90,qty:1,total:90,notes:'A video of the Kids Racer being built and raced, for Instagram Reels. We will send you a kit.',status:'approved',jobId:'j_1',created:now-5*day},
+      {id:'o_2',companyId:'c_yocreate',serviceId:'s_photo',serviceName:'Product photos',price:50,qty:1,total:50,notes:'Photos of both kits and their boxes for the website.',status:'pending',created:now-1*day}
+    ],
+    jobs:[
+      {id:'j_1',orderId:'o_1',companyId:'c_yocreate',title:'Short promo video for Yo Create',brief:'A video of the Kids Racer being built and raced, for Instagram Reels. We will send you a kit.',skill:'Video',pay:68,status:'open',
+       applicants:[{userId:'u_jess',note:'I can film this at home this weekend and edit it on Sunday.',at:now-3*day}],created:now-4*day}
+    ],
+    updates:seedUpdates(now)
+  };
+}
+function seedUpdates(now){
+  const day=864e5;
+  return [
+    {id:'up_1',title:'Welcome to Kidz Biz',body:'Your dashboard shows every order and who is doing each job. Order services from the menu and we\u2019ll find the right person for each one.',early:false,released:true,created:now-14*day},
+    {id:'up_2',title:'New service: website refresh',body:'You can now order a one-page website, or updates to the one you have. Super members can order it first.',early:true,released:false,created:now-2*day}
+  ];
+}
+function migrate(d){
+  if(d&&d.v===1){
+    const now=Date.now();
+    d.settings=Object.assign({superPrice:5,domain:'kidzbiz.co.uk'},d.settings);
+    if(!d.updates) d.updates=seedUpdates(now);
+    d.companies.forEach(c=>{ if(c.super===undefined){ const yo=c.id==='c_yocreate'; c.super=yo?{since:now}:null; c.site=yo?{sub:'yocreate',color:'#FF7A3D'}:null; } });
+    const w=d.services.find(x=>x.id==='s_web'); if(w&&w.early===undefined) w.early=true;
+    d.v=2; store.set(KEY,JSON.stringify(d));
+  }
+  return d;
+}
+
+function load(){ const s=store.get(KEY); if(!s) return null; try{ return JSON.parse(s); }catch(e){ return null; } }
+let db=load();
+db=migrate(db);
+if(!db||db.v!==2){ db=seed(); store.set(KEY,JSON.stringify(db)); }
+let sessionId=store.get(SKEY);
+function save(){ if(!store.set(KEY,JSON.stringify(db))) toast('This browser blocked saving, so changes last until you close the page.'); }
+
+/* ================= Helpers ================= */
+const $=s=>document.querySelector(s);
+const head=$('#head'), main=$('#main'), modalRoot=$('#modal-root');
+const byId=(arr,id)=>arr.find(x=>x.id===id);
+const me=()=>db.users.find(u=>u.id===sessionId)||null;
+const companyById=id=>byId(db.companies,id);
+const userById=id=>byId(db.users,id);
+const serviceById=id=>byId(db.services,id);
+const managerName=()=>{ const m=db.users.find(u=>u.role==='manager'); return m?first(m.name):'Our CEO'; };
+const sum=a=>a.reduce((s,x)=>s+(+x||0),0);
+const first=n=>String(n||'').trim().split(/\s+/)[0]||'';
+const uid=p=>p+'_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,w,p)=>n+' '+(n===1?w:(p||w+'s'));
+function money(n){ n=Math.round((+n||0)*100)/100; const neg=n<0; n=Math.abs(n);
+  return (neg?'-':'')+'£'+n.toLocaleString('en-GB',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2}); }
+function dateStr(t){ return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+function slugify(s){ return String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'company'; }
+function uniqueSlug(name,exceptId){ let base=slugify(name), s=base, i=2; while(db.companies.some(c=>c.slug===s&&c.id!==exceptId)) s=base+'-'+(i++); return s; }
+function initials(n){ return String(n||'?').split(/\s+/).filter(w=>!/^(the|of|and)$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?'; }
+function safeUrl(u){ u=String(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u; try{ const x=new URL(u); return /^https?:$/.test(x.protocol)?x.href:''; }catch(e){ return ''; } }
+function host(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
+function paras(t){ return String(t||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''); }
+function linkify(t){ return esc(t).replace(/([\w.+-]+@[\w-]+\.[\w.-]+)/g,'<a href="mailto:$1">$1</a>').replace(/\n/g,'<br>'); }
+function parseProducts(t){ return String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [name,price,...rest]=l.split('|').map(x=>x.trim()); return {name:name||'',price:price||'',detail:rest.join(' | ')}; }).filter(p=>p.name); }
+function productsText(arr){ return (arr||[]).map(p=>[p.name,p.price,p.detail].filter((x,i)=>x||i<2).join(' | ')).join('\n'); }
+
+function spendOf(cid){
+  const os=db.orders.filter(o=>o.companyId===cid);
+  return {ordered:sum(os.filter(o=>o.status==='approved').map(o=>o.total)),pending:sum(os.filter(o=>o.status==='pending').map(o=>o.total))};
+}
+const RESERVED=['www','app','admin','mail','api','kidzbiz','help','support','super'];
+const isSuper=c=>!!(c&&c.super);
+const isPriority=j=>isSuper(companyById(j.companyId));
+const bySuper=(a,b)=>isSuper(b)-isSuper(a);
+const domain=()=>db.settings.domain||'kidzbiz.co.uk';
+const superPrice=()=>money(db.settings.superPrice!=null?db.settings.superPrice:5);
+function siteAddr(c){ return c&&c.site?c.site.sub+'.'+domain():''; }
+function nextPayment(c){ const d=new Date(c.super.since), now=new Date(); while(d<=now) d.setMonth(d.getMonth()+1); return d.getTime(); }
+function uniqueSub(base,exceptId){ base=String(base).toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/^-+|-+$/g,'').slice(0,38)||'company'; let x=base,i=2; while(RESERVED.includes(x)||db.companies.some(c=>c.site&&c.site.sub===x&&c.id!==exceptId)) x=base+(i++); return x; }
+function startSuper(c){ c.super={since:Date.now()}; if(!c.site) c.site={sub:uniqueSub(c.slug.replace(/-/g,''),c.id),color:'#FF7A3D'}; }
+function lum(hex){ const m=/^#?([0-9a-f]{6})$/i.exec(hex||''); if(!m) return .3; const n=parseInt(m[1],16); return [n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0); }
+function readableOn(hex){ const L=lum(hex); return (L+.05)/(.0116+.05)>=1.05/(L+.05)?'#1A1446':'#FFFFFF'; }
+function perks(){ return [
+  ['A free website','Your own site at yourname.'+domain()+', built from your company page.'],
+  ['Early access','See updates and new services before everyone else.'],
+  ['Priority in everything','Your orders are checked first, your jobs go to the top of the jobs board, and you\u2019re listed first.']]; }
+const JOB_STATUS={open:['Finding someone','sky'],assigned:['In progress','gum'],delivered:['Ready to check','tang'],complete:['Done','grass'],cancelled:['Cancelled','grey']};
+function orderStatus(o){
+  if(o.status==='pending') return ['Waiting for approval','sun'];
+  if(o.status==='declined') return ['Declined','grey'];
+  if(o.status==='cancelled') return ['Cancelled','grey'];
+  const j=byId(db.jobs,o.jobId); return j?JOB_STATUS[j.status]:['Approved','sky'];
+}
+function earned(uidv){ return sum(db.jobs.filter(j=>j.assignedTo===uidv&&j.status==='complete').map(j=>j.pay)); }
+
+/* ================= Shared pieces ================= */
+function blk(ch,i,color,rot){ return `<span class="blk" style="--c:var(--${color});--r:${rot}deg;--i:${i}"><span>${ch}</span></span>`; }
+function smallBlocks(){
+  const w='KIDZ', b='BIZ', rots=[-5,3,-2,4,2,-4,3];
+  return `<span class="blocks inline" aria-hidden="true"><span class="row">${[...w].map((c,i)=>blk(c,i,COLORS[i%5],rots[i])).join('')}</span><span class="row">${[...b].map((c,i)=>blk(c,i+4,COLORS[(i+4)%5],rots[i+4])).join('')}</span></span>`;
+}
+let dropped=false;
+function bigBlocks(){
+  const r1=[['K','tang',-5],['I','sun',4],['D','sky',-3],['Z','gum',6]], r2=[['B','grass',3],['I','tang',-6],['Z','sun',2]];
+  const cls=dropped?'':' drop'; dropped=true;
+  return `<div class="blocks big-blocks${cls}" role="img" aria-label="Kidz Biz"><div class="row">${r1.map((x,i)=>blk(x[0],i,x[1],x[2])).join('')}</div><div class="row">${r2.map((x,i)=>blk(x[0],i+4,x[1],x[2])).join('')}</div></div>`;
+}
+function logoImg(c){ return c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)} logo">`:`<span class="logo-fallback" aria-hidden="true">${esc(initials(c.name))}</span>`; }
+function miniLogo(c){ return `<span class="mini-logo">${c.logo?`<img src="${esc(c.logo)}" alt="">`:`<span class="logo-fallback">${esc(initials(c.name))}</span>`}</span>`; }
+function companyCard(c){
+  return `<a class="co-card" href="#/company/${esc(c.slug)}"><span class="co-logo">${logoImg(c)}</span><span class="co-body"><span class="co-name">${esc(c.name)}</span>${c.tagline?`<span class="co-tag">${esc(c.tagline)}</span>`:''}<span class="co-badges"><span class="pill">${esc(c.category||'Kids company')}</span>${isSuper(c)?'<span class="super-badge">Super</span>':''}</span></span></a>`;
+}
+function joinCard(){ return `<a class="co-card join-card" href="#/join/company"><span class="co-name">Run a kids' company?</span><span class="co-tag">Join Kidz Biz and get help getting noticed.</span><span class="btn small primary">Join as a company</span></a>`; }
+function superBand(){
+  return `<section class="super-band"><div class="wrap super-in">
+    <div><h2>Kidz Biz Super</h2><div class="super-price"><b>${superPrice()}</b><span>a month</span></div><p>For companies that want more from Kidz Biz.</p><a class="btn sun" href="#/super">See what Super includes</a></div>
+    <ul class="perks">${perks().map(x=>`<li><b>${x[0]}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>
+  </div></section>`;
+}
+function deliveryBlock(j){
+  if(!j.delivery) return '';
+  const url=safeUrl(j.delivery.link);
+  return `<div class="delivery"><p><b>Delivered ${dateStr(j.delivery.at)}.</b> ${esc(j.delivery.note||'')}</p>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Open the work</a>`:''}</div>`;
+}
+function svcRow(s,u){
+  let act='';
+  if(u&&u.role==='company'){
+    const c=companyById(u.companyId);
+    if(c&&c.status==='live') act=(s.early&&!isSuper(c))?`<a class="btn small" href="#/dashboard/super">Get Super to order</a>`:`<button class="btn small primary" data-action="order" data-id="${s.id}">Order</button>`;
+  } else if(!u){ act=`<a class="btn small" href="#/signin?next=services">Sign in to order</a>`; }
+  return `<div class="svc"><div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="co-badges skill"><span class="pill white">Done by someone good at ${esc(s.skill.toLowerCase())}</span>${s.early?'<span class="super-badge">Super early access</span>':''}</div></div><span class="price">${money(s.price)}</span><div class="svc-act">${act}</div></div>`;
+}
+
+/* ================= Views: public ================= */
+function viewHome(){
+  const live=db.companies.filter(c=>c.status==='live').sort(bySuper);
+  const steps=[
+    ['Join Kidz Biz','Sign up your company. Once we\u2019ve approved it, your page goes live.','tang',-4],
+    ['Order what you need','Pick videos, photos, flyers, event help and more from the services menu.','sky',3],
+    ['Someone good at it does the job','We post the job, people with the right skills apply, and we choose who does it.','gum',-2],
+    ['You check the work','When it\u2019s delivered you approve it, and the person who did it gets paid.','grass',4]
+  ];
+  return `
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    ${bigBlocks()}
+    <h1>We help kids' companies grow.</h1>
+    <p class="lead">Companies order the services they need, like videos, photos and flyers. The work goes to people who are good at it and want paid jobs.</p>
+    <div class="cta-row"><a class="btn primary" href="#/join/company">Join as a company</a><a class="btn" href="#/join/talent">Find paid work</a></div>
+  </div>
+  <figure class="ticket">
+    <figcaption>An example month for a toy company</figcaption>
+    <div class="t-row"><span>Short promo video</span><i></i><b>£90</b></div>
+    <div class="t-row"><span>Flyer and poster</span><i></i><b>£35</b></div>
+    <div class="t-row"><span>Leaflet drop</span><i></i><b>£40</b></div>
+    <div class="t-row"><span>Kidz Biz Super</span><i></i><b>${superPrice()}</b></div>
+    <div class="t-row t-total"><span>Total</span><i></i><b>${money(165+(+db.settings.superPrice||0))}</b></div>
+    <p class="t-note">Each job is done by someone on Kidz Biz and checked by the company before they're paid.</p>
+  </figure>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>Two ways to join</h2><p>Companies get help growing. People who are good at something get paid work.</p></div>
+  <div class="ways">
+    <div class="way co">
+      <h3>For kids' companies</h3>
+      <p>Toy makers, food brands, clubs, party businesses, kids' clothing. If your customers are kids or their parents, you can join.</p>
+      <ul><li>Get your own company page on Kidz Biz</li><li>Order promo videos, photos, flyers and event help</li><li>See who's doing each job and approve the work</li></ul>
+      <a class="btn dark" href="#/join/company">Join as a company</a>
+    </div>
+    <div class="way tal">
+      <h3>For people who are good at something</h3>
+      <p>Good at filming, drawing, writing or selling, but can't get a job doing it? Make a profile and do paid jobs for real companies.</p>
+      <ul><li>Pick the skills you're good at</li><li>Apply for jobs that match them</li><li>Get paid when the company approves your work</li></ul>
+      <a class="btn dark" href="#/join/talent">Make a profile</a>
+      <p class="small-print">You need to be 18 or over to make a profile.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec mist" style="border-top:var(--line)"><div class="wrap">
+  <div class="sec-head"><h2>Companies we're growing</h2><a class="btn small" href="#/companies">See all companies</a></div>
+  <div class="co-grid">${live.map(companyCard).join('')}${joinCard()}</div>
+</div></section>
+
+${superBand()}
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>How it works</h2></div>
+  <ol class="steps">${steps.map(x=>`<li style="--c:var(--${x[2]});--r:${x[3]}deg"><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol>
+</div></section>
+
+<section class="sec mist" style="border-top:var(--line)"><div class="wrap">
+  <div class="sec-head"><h2>Services you can order</h2><p>Kidz Biz finds the right person for each job, and you approve the work.</p></div>
+  <div class="svc-list">${db.services.slice(0,5).map(x=>svcRow(x,me())).join('')}</div>
+  <div class="more"><a class="btn" href="#/services">See all services</a></div>
+</div></section>`;
+}
+
+function viewCompanies(){
+  const live=db.companies.filter(c=>c.status==='live').sort(bySuper);
+  return `<section class="sec"><div class="wrap">
+    <div class="sec-head"><div><h1>Companies</h1></div><p>Kids' companies growing with Kidz Biz. Tap one to see what they do.</p></div>
+    <div class="co-grid">${live.map(companyCard).join('')}${joinCard()}</div>
+  </div></section>`;
+}
+
+function viewCompany(slug){
+  const c=db.companies.find(x=>x.slug===slug); const u=me();
+  const canSee=c&&(c.status==='live'||(u&&(u.role==='manager'||u.companyId===c.id)));
+  if(!canSee) return viewNotFound('We couldn’t find that company. It may have been removed or hidden.');
+  const url=safeUrl(c.website);
+  const jobs=db.jobs.filter(j=>j.companyId===c.id&&j.status==='open');
+  const prods=c.products||[];
+  return `<section class="co-hero"><div class="wrap co-hero-in">
+    <div class="logo-box">${logoImg(c)}</div>
+    <div>
+      <a class="back" href="#/companies">All companies</a>
+      ${c.status!=='live'?`<div><span class="hidden-note">${c.status==='pending'?'Waiting for approval, so this page isn’t public yet.':'Hidden from the site. Only you can see this page.'}</span></div>`:''}
+      <h1>${esc(c.name)}</h1>
+      ${c.tagline?`<p class="tagline">${esc(c.tagline)}</p>`:''}
+      <div class="actions">${url?`<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Visit ${esc(host(url))}</a>`:''}${isSuper(c)&&c.site?`<a class="btn ${url?'':'primary'}" href="#/site/${esc(c.slug)}">Visit ${esc(siteAddr(c))}</a>`:''}<span class="pill white">${esc(c.category||'Kids company')}</span>${isSuper(c)?'<span class="super-badge">Super</span>':''}</div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap co-cols">
+    <div class="co-main">
+      <h2>About ${esc(c.name)}</h2>
+      ${paras(c.description)||'<p class="empty">No description yet.</p>'}
+      ${c.note?`<p class="callout">${esc(c.note)}</p>`:''}
+      ${prods.length?`<h2 style="margin-top:36px">What they sell</h2><div class="products">${prods.map(p=>`<div class="product"><div class="top"><h3>${esc(p.name)}</h3>${p.price?`<span class="price">${esc(p.price)}</span>`:''}</div>${p.detail?`<p>${esc(p.detail)}</p>`:''}</div>`).join('')}</div>`:''}
+    </div>
+    <aside>
+      <div class="panel"><h3>Get in touch</h3>${c.contact?`<p>${linkify(c.contact)}</p>`:`<p class="empty">Contact details coming soon.</p>`}</div>
+      <div class="panel"><h3>Jobs open now</h3>${jobs.length?jobs.map(j=>`<div class="item"><h3>${esc(j.title)}</h3><p class="meta">${money(j.pay)} for someone good at ${esc(j.skill.toLowerCase())}</p></div>`).join('')+`<p style="margin-top:14px"><a class="btn small" href="#/jobs">See the jobs board</a></p>`:`<p class="empty">No open jobs right now.</p>`}</div>
+    </aside>
+  </div></section>`;
+}
+
+function viewServices(){
+  const u=me();
+  let note='';
+  if(u&&u.role==='company'){ const c=companyById(u.companyId); if(c&&c.status!=='live') note=`<div class="panel"><p class="meta" style="margin:0">You can order once ${esc(managerName())} approves your company.</p></div>`; }
+  return `<section class="sec"><div class="wrap">
+    <div class="sec-head"><h1>Services</h1><p>Everything a company can order. Each job goes to someone on Kidz Biz who's good at it.</p></div>
+    ${note}
+    <div class="svc-list">${db.services.map(x=>svcRow(x,u)).join('')||'<div class="svc"><p class="empty">No services yet.</p></div>'}</div>
+  </div></section>`;
+}
+
+function jobRow(j,u){
+  const c=companyById(j.companyId);
+  const isT=u&&u.role==='talent';
+  const applied=isT&&j.applicants.some(a=>a.userId===u.id);
+  const match=isT&&(u.skills||[]).includes(j.skill);
+  let act='';
+  if(isT) act=applied?`<span class="pill sun">Applied</span>`:`<button class="btn small primary" data-action="apply" data-id="${j.id}">Apply</button>`;
+  else if(!u) act=`<a class="btn small primary" href="#/join/talent">Make a profile to apply</a>`;
+  return `<article class="item"><div class="item-top"><div><h3>${esc(j.title)}</h3><p class="meta">${c?`<a href="#/company/${esc(c.slug)}">${esc(c.name)}</a>, posted`:'Posted'} ${dateStr(j.created)}</p></div><span class="price">${money(j.pay)}</span></div>
+    <p>${esc(j.brief)}</p>
+    <div class="actions">${isPriority(j)?'<span class="pill tang">Priority</span>':''}<span class="pill ${match?'grass':'white'}">${esc(j.skill)}</span>${match?'<span class="match">Matches your skills</span>':''}${act}</div></article>`;
+}
+function viewJobs(){
+  const u=me();
+  const jobs=db.jobs.filter(j=>j.status==='open').sort((a,b)=>(isPriority(b)-isPriority(a))||(b.created-a.created));
+  return `<section class="sec"><div class="wrap">
+    <div class="sec-head"><h1>Paid jobs</h1><p>Jobs from kids' companies on Kidz Biz. Make a personal profile to apply. You'll be paid when the company approves your work.</p></div>
+    <div class="panel job-list">${jobs.length?jobs.map(j=>jobRow(j,u)).join(''):'<p class="empty">No open jobs right now. New ones appear here when companies order services.</p>'}</div>
+    ${!u?`<p class="meta">Already have a profile? <a href="#/signin?next=jobs">Sign in</a></p>`:''}
+  </div></section>`;
+}
+
+function viewSignin(next){
+  const u=me();
+  if(u) return `<section class="auth"><div class="wrap auth-card"><div class="panel"><h1>You're signed in</h1><p>You're signed in as ${esc(u.name)}.</p><div class="actions"><a class="btn primary" href="#/dashboard">Go to your dashboard</a><button class="btn" data-action="signout">Sign out</button></div></div></div></section>`;
+  return `<section class="auth"><div class="wrap auth-card"><div class="panel">
+    <h1>Sign in</h1>
+    <form data-form="signin" novalidate>
+      <input type="hidden" name="next" value="${esc(next||'')}">
+      <div class="form-msg"></div>
+      <div class="field"><label for="si-email">Email</label><input id="si-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="si-pass">Password</label><input id="si-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary">Sign in</button>
+    </form>
+    <p class="switch">New here? <a href="#/join">Make an account</a></p>
+    <div class="demo">
+      <p>Prototype only: try each account type. Remove these before the site goes live.</p>
+      <div class="actions">
+        <button class="btn small" data-action="demo" data-email="ceo@kidzbiz.test">Manager (Marco)</button>
+        <button class="btn small" data-action="demo" data-email="yocreate@kidzbiz.test">Company (Yo Create)</button>
+        <button class="btn small" data-action="demo" data-email="jess@kidzbiz.test">Personal profile (Jess)</button>
+      </div>
+    </div>
+  </div></div></section>`;
+}
+
+function skillChips(selected,prefix){
+  return `<div class="chips">${SKILLS.map((s,i)=>`<label class="chip"><input type="checkbox" name="skills" value="${esc(s)}" ${selected.includes(s)?'checked':''} id="${prefix}-sk-${i}"><span>${esc(s)}</span></label>`).join('')}</div>`;
+}
+function categorySelect(val,id){ return `<select id="${id}" name="category">${CATEGORIES.map(c=>`<option ${c===val?'selected':''}>${esc(c)}</option>`).join('')}</select>`; }
+
+function viewJoin(type){
+  if(me()) return viewSignin();
+  if(type==='company') return `<section class="auth"><div class="wrap auth-card"><div class="panel">
+    <h1>Join as a company</h1>
+    <p>Tell us about your company. ${esc(managerName())} will check it and put your page live.</p>
+    <form data-form="join-company" novalidate>
+      <div class="form-msg"></div>
+      <div class="form-grid">
+        <div class="field full"><label for="jc-co">Company name</label><input id="jc-co" name="company" required></div>
+        <div class="field"><label for="jc-cat">What kind of company</label>${categorySelect('Toys and kits','jc-cat')}</div>
+        <div class="field"><label for="jc-web">Website (if you have one)</label><input id="jc-web" name="website" inputmode="url" placeholder="yourcompany.co.uk"></div>
+        <div class="field full"><label for="jc-desc">What does your company do?</label><textarea id="jc-desc" name="description" rows="4" required></textarea></div>
+        <div class="field"><label for="jc-name">Your name</label><input id="jc-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="jc-email">Your email</label><input id="jc-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field full"><label for="jc-pass">Choose a password</label><input id="jc-pass" name="password" type="password" autocomplete="new-password" minlength="6" required><p class="hint">At least 6 characters.</p></div>
+      </div>
+      <button class="btn primary">Send for approval</button>
+    </form>
+    <p class="switch">Looking for work instead? <a href="#/join/talent">Make a personal profile</a></p>
+  </div></div></section>`;
+  if(type==='talent') return `<section class="auth"><div class="wrap auth-card"><div class="panel">
+    <h1>Make a personal profile</h1>
+    <p>Tell companies what you're good at. You'll see jobs that match, and get paid when the company approves your work.</p>
+    <form data-form="join-talent" novalidate>
+      <div class="form-msg"></div>
+      <div class="form-grid">
+        <div class="field"><label for="jt-name">Your name</label><input id="jt-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="jt-area">Where you live</label><input id="jt-area" name="area" placeholder="Town or city"></div>
+        <div class="field full"><span class="label" id="jt-sk-l">What are you good at?</span>${skillChips([],'jt')}<p class="hint">Pick at least one.</p></div>
+        <div class="field full"><label for="jt-bio">Tell companies about yourself</label><textarea id="jt-bio" name="bio" rows="4" placeholder="What you've made or done, and what you'd love to do more of."></textarea></div>
+        <div class="field"><label for="jt-email">Email</label><input id="jt-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="jt-pass">Choose a password</label><input id="jt-pass" name="password" type="password" autocomplete="new-password" minlength="6" required></div>
+        <div class="field full"><label class="check"><input type="checkbox" name="adult" required> I'm 18 or over</label></div>
+      </div>
+      <button class="btn primary">Make my profile</button>
+    </form>
+    <p class="switch">Run a company? <a href="#/join/company">Join as a company</a></p>
+  </div></div></section>`;
+  return `<section class="auth"><div class="wrap">
+    <div class="auth-card" style="max-width:820px;margin-bottom:26px"><h1>Join Kidz Biz</h1><p>Pick the account that fits you. Manager accounts are set up by Kidz Biz.</p></div>
+    <div class="picker">
+      <a class="pick co" href="#/join/company"><b>Company account</b><span>For kids' companies that want to grow. Get a company page and order services.</span></a>
+      <a class="pick tal" href="#/join/talent"><b>Personal profile</b><span>For people who are good at something and want paid jobs.</span></a>
+    </div>
+    <p class="switch" style="text-align:center">Already have an account? <a href="#/signin">Sign in</a></p>
+  </div></section>`;
+}
+
+function viewNotFound(msg){
+  return `<section class="auth"><div class="wrap auth-card"><div class="panel"><h1>Page not found</h1><p>${esc(msg||'That page doesn\u2019t exist.')}</p><a class="btn primary" href="#/">Go to the home page</a></div></div></section>`;
+}
+function viewSuper(){
+  const u=me(); const c=u&&u.role==='company'?companyById(u.companyId):null;
+  let cta='';
+  if(c&&isSuper(c)) cta=`<a class="btn sun" href="#/dashboard/super">Manage Super</a>`;
+  else if(c&&c.status==='live') cta=`<button class="btn sun" data-action="super-join">Get Super for ${superPrice()} a month</button>`;
+  else if(c) cta=`<p class="sub">You can get Super once your company is approved.</p>`;
+  else if(!u) cta=`<a class="btn sun" href="#/join/company">Join as a company</a>`;
+  return `<section class="sec"><div class="wrap">
+    <div class="sec-head"><h1>Kidz Biz Super</h1><p>Everything every company gets, plus a free website, early access and priority, for ${superPrice()} a month.</p></div>
+    <div class="plans">
+      <div class="plan"><h2>Every company gets</h2><ul>
+        <li>A company page on Kidz Biz</li><li>Services from the menu, done by people who are good at them</li><li>Every order and job tracked in your dashboard</li><li>Updates from Kidz Biz</li></ul></div>
+      <div class="plan super"><h2>Super adds</h2><div class="super-price"><b>${superPrice()}</b><span>a month</span></div><ul>
+        <li>A free website<span class="sub">At yourname.${esc(domain())}, built from your company page. You pick the address and colour.</span></li>
+        <li>Early access<span class="sub">See updates and new services before everyone else.</span></li>
+        <li>Priority in everything<span class="sub">Your orders are checked first, your jobs go to the top of the jobs board, and you're listed first on Kidz Biz.</span></li>
+        <li>A Super badge<span class="sub">On your company page and in the companies list.</span></li></ul>
+        ${cta}</div>
+    </div>
+  </div></section>`;
+}
+function siteCompany(slug){
+  const c=db.companies.find(x=>x.slug===slug||(x.site&&x.site.sub===slug)); const u=me();
+  if(!c||!isSuper(c)||!c.site) return null;
+  if(c.status!=='live'&&!(u&&(u.role==='manager'||u.companyId===c.id))) return null;
+  return c;
+}
+function viewSite(slug){
+  const c=siteCompany(slug);
+  if(!c) return viewNotFound('This company doesn\u2019t have a Kidz Biz website.');
+  const col=/^#[0-9a-f]{6}$/i.test(c.site.color)?c.site.color:'#FF7A3D', on=readableOn(col);
+  const url=safeUrl(c.website), prods=c.products||[];
+  return `<div class="preview-bar"><span>Preview of ${esc(siteAddr(c))}. When Kidz Biz is live, this is the company\u2019s own web address.</span><a href="#/company/${esc(c.slug)}">Back to Kidz Biz</a></div>
+  <div class="ms" style="--acc:${col};--on:${on}">
+    <header class="ms-head"><div class="ms-wrap ms-head-in">
+      <span class="ms-brand">${c.logo?`<img src="${esc(c.logo)}" alt="">`:''}<span>${esc(c.name)}</span></span>
+      <nav aria-label="${esc(c.name)}"><button data-action="ms-scroll" data-to="ms-about">About</button>${prods.length?'<button data-action="ms-scroll" data-to="ms-products">Products</button>':''}<button data-action="ms-scroll" data-to="ms-contact">Contact</button></nav>
+    </div></header>
+    <section class="ms-hero"><div class="ms-wrap ms-hero-in">
+      <div><h1>${esc(c.name)}</h1>${c.tagline?`<p>${esc(c.tagline)}</p>`:''}<div class="actions"><button class="ms-btn" data-action="ms-scroll" data-to="ms-contact">Get in touch</button>${url?`<a class="ms-btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Visit ${esc(host(url))}</a>`:''}</div></div>
+      ${c.logo?`<div class="ms-logo">${logoImg(c)}</div>`:''}
+    </div></section>
+    ${c.note?`<div class="ms-note">${esc(c.note)}</div>`:''}
+    <section class="ms-sec" id="ms-about"><div class="ms-wrap"><h2>About us</h2>${paras(c.description)||'<p>More about us soon.</p>'}</div></section>
+    ${prods.length?`<section class="ms-sec alt" id="ms-products"><div class="ms-wrap"><h2>What we sell</h2><div class="ms-products">${prods.map(x=>`<div class="ms-product"><h3>${esc(x.name)}</h3>${x.price?`<span class="price">${esc(x.price)}</span>`:''}${x.detail?`<p>${esc(x.detail)}</p>`:''}</div>`).join('')}</div></div></section>`:''}
+    <section class="ms-sec ${prods.length?'':'alt'}" id="ms-contact"><div class="ms-wrap"><h2>Get in touch</h2>${c.contact?`<p>${linkify(c.contact)}</p>`:'<p>Contact details coming soon.</p>'}</div></section>
+    <footer class="ms-foot"><div class="ms-wrap">&copy; ${new Date().getFullYear()} ${esc(c.name)}. Website by <a href="#/super">Kidz Biz Super</a>.</div></footer>
+  </div>`;
+}
+
+/* ================= Views: dashboards ================= */
+function dashShell(u,tabs,active,content){
+  return `<section class="dash"><div class="wrap">
+    <div class="dash-head"><div><p class="role-badge role-${u.role}">${ROLE_NAME[u.role]}</p><h1>${greet(u)}</h1></div></div>
+    <div class="dash-grid">
+      <nav class="dash-tabs" aria-label="Dashboard sections">${tabs.map(t=>`<a href="#/dashboard/${t[0]}" ${t[0]===active?'aria-current="page"':''}><span>${t[1]}</span>${t[2]?`<span class="count" aria-label="${t[2]} waiting">${t[2]}</span>`:''}</a>`).join('')}</nav>
+      <div class="dash-body">${content}</div>
+    </div>
+  </div></section>`;
+}
+function greet(u){ if(u.role==='company'){ const c=companyById(u.companyId); if(c&&c.name===u.name) return esc(c.name); } return 'Hi '+esc(first(u.name)); }
+function viewDashboard(tab){
+  const u=me();
+  if(!u) return viewSignin('dashboard');
+  if(u.role==='manager') return managerDash(u,tab);
+  if(u.role==='company') return companyDash(u,tab);
+  return talentDash(u,tab);
+}
+
+/* ---- Manager ---- */
+function managerDash(u,tab){
+  const pendCos=db.companies.filter(c=>c.status==='pending');
+  const pendOrders=db.orders.filter(o=>o.status==='pending');
+  const needJobs=db.jobs.filter(j=>(j.status==='open'&&j.applicants.length)||j.status==='delivered');
+  const tabs=[['overview','Overview'],['companies','Companies',pendCos.length],['orders','Orders',pendOrders.length],['jobs','Jobs',needJobs.length],['people','People'],['updates','Updates'],['services','Services and settings']];
+  const t=tabs.some(x=>x[0]===tab)?tab:'overview';
+  const fn={overview:mgrOverview,companies:mgrCompanies,orders:mgrOrders,jobs:mgrJobs,people:mgrPeople,updates:mgrUpdates,services:mgrServices}[t];
+  return dashShell(u,tabs,t,fn());
+}
+function mgrOverview(){
+  const live=db.companies.filter(c=>c.status==='live').sort(bySuper);
+  const pendCos=db.companies.filter(c=>c.status==='pending');
+  const pendOrders=db.orders.filter(o=>o.status==='pending');
+  const toAssign=db.jobs.filter(j=>j.status==='open'&&j.applicants.length);
+  const toCheck=db.jobs.filter(j=>j.status==='delivered');
+  const talent=db.users.filter(x=>x.role==='talent');
+  const supers=db.companies.filter(isSuper).length;
+  const ordered=sum(db.orders.filter(o=>o.status==='approved').map(o=>o.total));
+  const paid=sum(db.jobs.filter(j=>j.status==='complete').map(j=>j.pay));
+  const openJobs=db.jobs.filter(j=>j.status==='open').length;
+  const att=[];
+  pendCos.forEach(c=>att.push(`<b>${esc(c.name)}</b> wants to join. <a href="#/dashboard/companies">Check and approve</a>`));
+  if(pendOrders.length) att.push(`${plural(pendOrders.length,'order')} waiting for you. <a href="#/dashboard/orders">Check orders</a>`);
+  if(toAssign.length) att.push(`${plural(toAssign.length,'job')} with people who applied. <a href="#/dashboard/jobs">Choose who does them</a>`);
+  if(toCheck.length) att.push(`${plural(toCheck.length,'job')} delivered and ready to check. <a href="#/dashboard/jobs">Check the work</a>`);
+  return `<div class="stats four">
+      <div class="stat"><b>${live.length}</b><span>${live.length===1?'company':'companies'} live</span></div>
+      <div class="stat"><b>${supers}</b><span>on Super</span></div>
+      <div class="stat"><b>${money(supers*(+db.settings.superPrice||0))}</b><span>a month from Super</span></div>
+      <div class="stat"><b>${money(ordered)}</b><span>of services ordered</span></div>
+      <div class="stat"><b>${openJobs}</b><span>${openJobs===1?'job':'jobs'} open</span></div>
+      <div class="stat"><b>${talent.length}</b><span>personal ${talent.length===1?'profile':'profiles'}</span></div>
+      <div class="stat"><b>${money(paid)}</b><span>paid to people</span></div>
+      <div class="stat"><b>${pendOrders.length}</b><span>${pendOrders.length===1?'order':'orders'} waiting</span></div>
+    </div>
+    <div class="panel"><h2>Needs you</h2>${att.length?att.map(a=>`<div class="item"><p>${a}</p></div>`).join(''):'<p class="empty">Nothing needs you right now.</p>'}</div>
+    <div class="panel"><h2>Companies</h2>${live.length?live.map(c=>{const sp=spendOf(c.id);return `<div class="item"><div class="item-top"><div class="row-id">${miniLogo(c)}<div><h3>${esc(c.name)}</h3><p class="meta">${money(sp.ordered)} ordered${sp.pending?`, ${money(sp.pending)} waiting`:''}</p></div></div>${isSuper(c)?'<span class="super-badge">Super</span>':''}</div></div>`;}).join(''):'<p class="empty">No companies yet. <a href="#/dashboard/companies">Add one</a></p>'}</div>`;
+}
+function companyFields(c,opts){
+  c=c||{}; opts=opts||{}; const p=opts.prefix||'cf';
+  return `<div class="form-grid">
+    <div class="field full"><label for="${p}-name">Company name</label><input id="${p}-name" name="name" value="${esc(c.name)}" required></div>
+
+    <div class="field"><label for="${p}-cat">What kind of company</label>${categorySelect(c.category||'Toys and kits',p+'-cat')}</div>
+    <div class="field"><label for="${p}-web">Website</label><input id="${p}-web" name="website" inputmode="url" value="${esc(c.website)}" placeholder="Leave empty if there isn't one"></div>
+    <div class="field full"><label for="${p}-tag">Tagline</label><input id="${p}-tag" name="tagline" value="${esc(c.tagline)}" placeholder="One short line about the company"></div>
+    <div class="field full"><label for="${p}-desc">About the company</label><textarea id="${p}-desc" name="description" rows="4">${esc(c.description)}</textarea><p class="hint">Leave a blank line between paragraphs.</p></div>
+    <div class="field full"><label for="${p}-note">Announcement (optional)</label><input id="${p}-note" name="note" value="${esc(c.note)}" placeholder="For example: Pre-orders are open for January."></div>
+    <div class="field full"><label for="${p}-prod">Products (optional)</label><textarea id="${p}-prod" name="products" rows="3" placeholder="Kids Racer | £5 | 13 pieces, push-along">${esc(productsText(c.products))}</textarea><p class="hint">One product per line: name | price | short description.</p></div>
+    <div class="field full"><label for="${p}-contact">Contact details (optional)</label><textarea id="${p}-contact" name="contact" rows="2">${esc(c.contact)}</textarea></div>
+    <div class="field full"><label for="${p}-logo">Logo</label>${c.logo?`<div class="current-logo">${miniLogo(c)}<span class="meta">Current logo. Choose a new file to replace it.</span></div>`:''}<input id="${p}-logo" name="logoFile" type="file" accept="image/*"><p class="hint">PNG, JPG or SVG. Or paste a link to the logo below.</p><input name="logoUrl" inputmode="url" placeholder="https://..." aria-label="Logo link" style="margin-top:8px"></div>
+    ${opts.login?`<div class="field full"><p class="label">Company login (optional)</p><p class="hint" style="margin:0 0 10px">Add an email and password so the company can sign in and order services.</p></div>
+      <div class="field"><label for="${p}-email">Login email</label><input id="${p}-email" name="loginEmail" type="email" autocomplete="off"></div>
+      <div class="field"><label for="${p}-pass">Login password</label><input id="${p}-pass" name="loginPassword" type="text" autocomplete="off" minlength="6"></div>`:''}
+  </div>`;
+}
+function mgrCompanies(){
+  const pend=db.companies.filter(c=>c.status==='pending');
+  const others=db.companies.filter(c=>c.status!=='pending').sort(bySuper);
+  return `<details class="add-box"><summary class="btn primary">Add a company</summary>
+      <div class="panel"><h2>Add a company</h2><form data-form="add-company" novalidate><div class="form-msg"></div>${companyFields(null,{login:true,prefix:'ac'})}<div class="field"><label class="check"><input type="checkbox" name="super"> Put this company on Super</label></div><button class="btn primary">Add company</button></form></div>
+    </details>
+    ${pend.length?`<div class="panel"><h2>Waiting to join</h2>${pend.map(c=>{const owner=db.users.find(x=>x.companyId===c.id);return `<div class="item"><div class="item-top"><div class="row-id">${miniLogo(c)}<div><h3>${esc(c.name)}</h3><p class="meta">${esc(c.category)}. Signed up ${dateStr(c.created)}${owner?` by ${esc(owner.name)} (${esc(owner.email)})`:''}</p></div></div></div>${c.description?`<p class="note">${esc(c.description)}</p>`:''}
+      <div class="actions"><button class="btn small primary" data-action="approve-company" data-id="${c.id}">Approve and go live</button><button class="btn small danger" data-action="decline-company" data-id="${c.id}">Decline</button></div></div>`;}).join('')}</div>`:''}
+    <div class="panel"><h2>Companies</h2>${others.length?others.map(c=>{const sp=spendOf(c.id);return `<div class="item">
+      <div class="item-top"><div class="row-id">${miniLogo(c)}<div><h3>${esc(c.name)}</h3><p class="meta">${esc(c.category)}, joined ${dateStr(c.created)}. ${money(sp.ordered)} ordered.</p></div></div><div class="co-badges">${isSuper(c)?'<span class="super-badge">Super</span>':''}<span class="pill ${c.status==='live'?'grass':'grey'}">${c.status==='live'?'On the site':'Hidden'}</span></div></div>
+      ${isSuper(c)?`<p class="meta">On Super since ${dateStr(c.super.since)}. Website: ${esc(siteAddr(c))}</p>`:''}
+      <div class="actions"><a class="btn small" href="#/company/${esc(c.slug)}">View page</a>${isSuper(c)&&c.site?`<a class="btn small" href="#/site/${esc(c.slug)}">View website</a>`:''}<button class="btn small" data-action="edit-company" data-id="${c.id}">Edit page</button><button class="btn small" data-action="mgr-super" data-id="${c.id}">${isSuper(c)?'End Super':'Put on Super'}</button><button class="btn small" data-action="toggle-company" data-id="${c.id}">${c.status==='live'?'Hide from site':'Show on site'}</button><button class="btn small danger" data-action="remove-company" data-id="${c.id}">Remove</button></div>
+    </div>`;}).join(''):'<p class="empty">No companies yet. Use Add a company to put the first one on the site.</p>'}</div>`;
+}
+function mgrOrders(){
+  const share=db.settings.talentShare;
+  const pend=db.orders.filter(o=>o.status==='pending').sort((a,b)=>(isSuper(companyById(b.companyId))-isSuper(companyById(a.companyId)))||(a.created-b.created));
+  const hist=db.orders.filter(o=>o.status!=='pending').sort((a,b)=>b.created-a.created);
+  return `<div class="panel"><h2>Waiting for approval</h2>${pend.length?pend.map(o=>{const c=companyById(o.companyId);const pay=Math.round(o.total*share)/100;return `<div class="item">
+      <div class="item-top"><div><h3>${esc(o.serviceName)}${o.qty>1?` (${o.qty})`:''}</h3><p class="meta">${esc(c?c.name:'Removed company')}, ordered ${dateStr(o.created)}</p></div><div class="right">${isSuper(c)?'<span class="pill tang">Priority</span>':''}<span class="price">${money(o.total)}</span></div></div>
+      ${o.notes?`<p class="note">${esc(o.notes)}</p>`:''}
+      <form data-form="approve-order" data-id="${o.id}"><label for="pay-${o.id}">Pay for the person who does it (£)</label><div class="inline"><input id="pay-${o.id}" name="pay" type="number" min="0" step="0.01" value="${pay}" required><button class="btn small primary">Approve and post job</button><button type="button" class="btn small danger" data-action="decline-order" data-id="${o.id}">Decline</button></div><p class="hint">Suggested pay is ${share}% of the price. Change it in Services and settings.</p></form>
+    </div>`;}).join(''):'<p class="empty">No orders waiting.</p>'}</div>
+    <div class="panel"><h2>All orders</h2>${hist.length?hist.map(o=>{const c=companyById(o.companyId);const st=orderStatus(o);return `<div class="item"><div class="item-top"><div><h3>${esc(o.serviceName)}${o.qty>1?` (${o.qty})`:''}</h3><p class="meta">${esc(c?c.name:'Removed company')}, ordered ${dateStr(o.created)}</p></div><div class="right"><span class="price">${money(o.total)}</span><span class="pill ${st[1]}">${st[0]}</span></div></div></div>`;}).join(''):'<p class="empty">No orders yet.</p>'}</div>`;
+}
+function mgrJobCard(j){
+  const c=companyById(j.companyId); const who=j.assignedTo&&userById(j.assignedTo); const s=JOB_STATUS[j.status];
+  let body='';
+  if(j.status==='open'){
+    body=j.applicants.length?`<h4>People who applied</h4>`+j.applicants.map(a=>{const p=userById(a.userId); if(!p) return ''; const m=(p.skills||[]).includes(j.skill);
+      return `<div class="applicant"><div><b>${esc(p.name)}</b>${p.area?` <span class="meta">${esc(p.area)}</span>`:''}<p class="meta">Good at ${esc((p.skills||[]).join(', ').toLowerCase())}${m?' <span class="match">Matches</span>':''}</p>${a.note?`<p>“${esc(a.note)}”</p>`:''}</div><button class="btn small primary" data-action="assign-job" data-id="${j.id}" data-user="${p.id}">Give the job to ${esc(first(p.name))}</button></div>`;}).join('')
+      :`<p class="meta">No one has applied yet. It's on the jobs board.</p>`;
+    body+=`<div class="actions"><button class="btn small danger" data-action="cancel-job" data-id="${j.id}">Cancel job</button></div>`;
+  } else if(j.status==='assigned'){ body=`<p class="meta">${esc(who?who.name:'Someone')} is working on this.</p>`; }
+  else if(j.status==='delivered'){ body=deliveryBlock(j)+`<div class="actions"><button class="btn small primary" data-action="approve-work" data-id="${j.id}">Approve work and mark as paid</button></div>`; }
+  else if(j.status==='complete'){ body=`<p class="meta">Paid ${money(j.pay)} to ${esc(who?who.name:'a member')} on ${dateStr(j.paidAt)}.</p>`+deliveryBlock(j); }
+  return `<article class="panel"><div class="item-top"><div><h3>${esc(j.title)}</h3><p class="meta">${esc(c?c.name:'Removed company')}, needs someone good at ${esc(j.skill.toLowerCase())}</p></div><div class="right">${isPriority(j)?'<span class="pill tang">Priority</span>':''}<span class="price">${money(j.pay)}</span><span class="pill ${s[1]}">${s[0]}</span></div></div>
+    <p class="note" style="margin:12px 0">${esc(j.brief)}</p>${body}</article>`;
+}
+function mgrJobs(){
+  const rank={delivered:0,open:1,assigned:2,complete:3};
+  const jobs=db.jobs.filter(j=>j.status!=='cancelled').sort((a,b)=>(rank[a.status]-rank[b.status])||(isPriority(b)-isPriority(a))||((b.applicants.length>0)-(a.applicants.length>0))||(b.created-a.created));
+  return jobs.length?jobs.map(mgrJobCard).join(''):'<div class="panel"><p class="empty">No jobs yet. Jobs appear here when you approve an order.</p></div>';
+}
+function mgrPeople(){
+  const talent=db.users.filter(x=>x.role==='talent');
+  const cos=db.users.filter(x=>x.role==='company');
+  return `<div class="panel"><h2>Personal profiles</h2>${talent.length?talent.map(p=>{const done=db.jobs.filter(j=>j.assignedTo===p.id&&j.status==='complete').length;return `<div class="item"><div class="item-top"><div><h3>${esc(p.name)} ${p.sample?'<span class="pill grey">Sample</span>':''}</h3><p class="meta">${esc(p.area||'No town given')}, joined ${dateStr(p.created)}, ${esc(p.email)}</p></div><div class="right"><span class="meta">${plural(done,'job')} done</span><span class="price">${money(earned(p.id))}</span></div></div><div class="actions">${(p.skills||[]).map(s=>`<span class="pill white">${esc(s)}</span>`).join('')}</div>${p.bio?`<p class="meta">${esc(p.bio)}</p>`:''}</div>`;}).join(''):'<p class="empty">No one has made a profile yet.</p>'}</div>
+  <div class="panel"><h2>Company logins</h2>${cos.length?cos.map(p=>{const c=companyById(p.companyId);return `<div class="item"><div class="item-top"><div><h3>${esc(p.name)}</h3><p class="meta">${esc(p.email)}${c?`, signs in for ${esc(c.name)}`:''}</p></div></div></div>`;}).join(''):'<p class="empty">No company logins yet.</p>'}</div>`;
+}
+function skillSelect(val,id){ const list=SKILLS.includes(val)?SKILLS:[val,...SKILLS]; return `<select id="${id}" name="skill">${list.map(s=>`<option ${s===val?'selected':''}>${esc(s)}</option>`).join('')}</select>`; }
+function mgrServices(){
+  return `<div class="panel"><h2>Services</h2><p class="meta">These are the services companies can order, and what each one costs.</p>
+    ${db.services.map(s=>`<form class="svc-edit" data-form="save-service" data-id="${s.id}">
+      <div class="form-grid">
+        <div class="field"><label for="sv-n-${s.id}">Name</label><input id="sv-n-${s.id}" name="name" value="${esc(s.name)}" required></div>
+        <div class="field"><label for="sv-p-${s.id}">Price (£)</label><input id="sv-p-${s.id}" name="price" type="number" min="0" step="1" value="${s.price}" required></div>
+        <div class="field"><label for="sv-s-${s.id}">Skill needed</label>${skillSelect(s.skill,'sv-s-'+s.id)}</div>
+        <div class="field full"><label for="sv-d-${s.id}">Description</label><input id="sv-d-${s.id}" name="desc" value="${esc(s.desc)}"></div>
+        <div class="field full"><label class="check"><input type="checkbox" name="early" ${s.early?'checked':''}> Super early access: only Super companies can order it for now</label></div>
+      </div>
+      <div class="actions"><button class="btn small">Save</button><button type="button" class="btn small danger" data-action="remove-service" data-id="${s.id}">Remove</button></div>
+    </form>`).join('')}
+  </div>
+  <details class="add-box"><summary class="btn">Add a service</summary>
+    <div class="panel"><form data-form="add-service"><div class="form-grid" style="grid-template-columns:2fr 1fr 1.3fr">
+      <div class="field"><label for="ns-n">Name</label><input id="ns-n" name="name" required></div>
+      <div class="field"><label for="ns-p">Price (£)</label><input id="ns-p" name="price" type="number" min="0" step="1" required></div>
+      <div class="field"><label for="ns-s">Skill needed</label>${skillSelect('Design','ns-s')}</div>
+      <div class="field full"><label for="ns-d">Description</label><input id="ns-d" name="desc"></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="early"> Super early access: only Super companies can order it for now</label></div>
+    </div><button class="btn primary">Add service</button></form></div>
+  </details>
+  <div class="panel"><h2>Pay for people</h2>
+    <form data-form="settings"><label for="st-share">Suggested pay, as a share of each order's price (%)</label><div class="inline"><input id="st-share" name="share" type="number" min="0" max="100" step="1" value="${db.settings.talentShare}"><button class="btn small">Save</button></div><p class="hint">You can still change the pay on each order before you approve it.</p></form>
+  </div>
+  <div class="panel"><h2>Kidz Biz Super</h2>
+    <form data-form="super-settings" novalidate><div class="form-msg"></div><div class="form-grid">
+      <div class="field"><label for="st-sp">Price (£ a month)</label><input id="st-sp" name="price" type="number" min="0" step="0.5" value="${esc(db.settings.superPrice)}"></div>
+      <div class="field"><label for="st-dom">Website domain</label><input id="st-dom" name="domain" value="${esc(domain())}" autocapitalize="off" spellcheck="false"><p class="hint">Super websites get addresses like yourname.${esc(domain())}</p></div>
+    </div><button class="btn small">Save</button></form>
+  </div>
+  <div class="panel"><h2>Prototype data</h2><p class="meta">Everything is saved in this browser. Resetting puts back Yo Create, The Future of Food and the sample orders, jobs, updates and profiles.</p><button class="btn small danger" data-action="reset">Reset all data</button></div>`;
+}
+
+function mgrUpdates(){
+  const ups=[...db.updates].sort((a,b)=>b.created-a.created);
+  return `<details class="add-box"><summary class="btn primary">Post an update</summary>
+    <div class="panel"><h2>Post an update</h2><form data-form="post-update" novalidate><div class="form-msg"></div>
+      <div class="field"><label for="pu-t">Title</label><input id="pu-t" name="title" required></div>
+      <div class="field"><label for="pu-b">What's new?</label><textarea id="pu-b" name="body" rows="4" required></textarea></div>
+      <div class="field"><label class="check"><input type="checkbox" name="early" checked> Super companies see it first</label><p class="hint">Other companies see it when you release it to everyone.</p></div>
+      <button class="btn primary">Post update</button></form></div></details>
+  <div class="panel"><h2>Updates</h2>${ups.length?ups.map(up=>`<div class="item"><div class="item-top"><div><h3>${esc(up.title)}</h3><p class="meta">Posted ${dateStr(up.created)}${up.early&&up.released&&up.releasedAt?`, released to everyone ${dateStr(up.releasedAt)}`:''}</p></div>${up.early&&!up.released?'<span class="super-badge">Super early access</span>':'<span class="pill grass">Everyone</span>'}</div>${paras(up.body)}<div class="actions">${up.early&&!up.released?`<button class="btn small primary" data-action="release-update" data-id="${up.id}">Release to everyone</button>`:''}<button class="btn small danger" data-action="delete-update" data-id="${up.id}">Delete</button></div></div>`).join(''):'<p class="empty">No updates yet. Post one to tell companies what\u2019s new.</p>'}</div>`;
+}
+
+/* ---- Company ---- */
+function companyDash(u,tab){
+  const c=companyById(u.companyId);
+  if(!c) return dashShell(u,[['overview','Overview']],'overview',`<div class="panel"><h2>Company not found</h2><p>This login isn't linked to a company any more. Contact Kidz Biz.</p></div>`);
+  const toCheck=db.jobs.filter(j=>j.companyId===c.id&&j.status==='delivered').length;
+  const tabs=[['overview','Orders',toCheck],['order','Order services'],['super',isSuper(c)?'Super and website':'Get Super'],['updates','Updates'],['page','My company page']];
+  const t=tabs.some(x=>x[0]===tab)?tab:'overview';
+  if(c.status==='pending'&&t!=='page') return dashShell(u,tabs,t,`<div class="panel"><h2>Waiting for approval</h2><p>${esc(managerName())} will check ${esc(c.name)}. Once it's approved, your page goes live and you can order services.</p><p class="meta">You can work on your company page while you wait.</p><a class="btn" href="#/dashboard/page">Edit my company page</a></div>`);
+  const fn={overview:coOverview,order:coOrder,super:coSuper,updates:coUpdates,page:coPage}[t];
+  return dashShell(u,tabs,t,fn(c));
+}
+function coOrderRow(o){
+  const s=orderStatus(o); const j=o.jobId&&byId(db.jobs,o.jobId); const who=j&&j.assignedTo&&userById(j.assignedTo);
+  let extra='';
+  if(j&&j.status==='open') extra=`<p class="meta">We're finding the right person for this job.</p>`;
+  if(j&&j.status==='assigned') extra=`<p class="meta">${esc(who?who.name:'Someone')} is working on it.</p>`;
+  if(j&&j.status==='delivered') extra=deliveryBlock(j)+`<div class="actions"><button class="btn small primary" data-action="approve-work" data-id="${j.id}">Approve work</button></div>`;
+  if(j&&j.status==='complete') extra=`<p class="meta">Done by ${esc(who?who.name:'a Kidz Biz member')}.</p>`+deliveryBlock(j);
+  return `<div class="item"><div class="item-top"><div><h3>${esc(o.serviceName)}${o.qty>1?` (${o.qty})`:''}</h3><p class="meta">Ordered ${dateStr(o.created)}</p></div><div class="right"><span class="price">${money(o.total)}</span><span class="pill ${s[1]}">${s[0]}</span></div></div>${o.notes?`<p class="note">${esc(o.notes)}</p>`:''}${extra}</div>`;
+}
+function coOverview(c){
+  const sp=spendOf(c.id);
+  const orders=db.orders.filter(o=>o.companyId===c.id).sort((a,b)=>b.created-a.created);
+  const mine=db.jobs.filter(j=>j.companyId===c.id);
+  const doing=mine.filter(j=>j.status==='open'||j.status==='assigned').length, done=mine.filter(j=>j.status==='complete').length;
+  return `<div class="stats">
+      <div class="stat"><b>${money(sp.ordered)}</b><span>of services ordered</span></div>
+      <div class="stat"><b>${doing}</b><span>${doing===1?'job':'jobs'} in progress</span></div>
+      <div class="stat"><b>${done}</b><span>${done===1?'job':'jobs'} done</span></div>
+    </div>
+    ${isSuper(c)?'':`<div class="teaser"><p>Get a free website, early access and priority on every order with Kidz Biz Super, ${superPrice()} a month.</p><a class="btn small sun" href="#/dashboard/super">See Super</a></div>`}
+    <div class="panel"><div class="item-top"><h2>Your orders</h2><a class="btn small primary" href="#/dashboard/order">Order services</a></div>${orders.length?orders.map(coOrderRow).join(''):'<p class="empty">No orders yet. <a href="#/dashboard/order">Order your first service</a></p>'}</div>`;
+}
+function coOrder(c){
+  return `<div class="panel"><p class="meta" style="margin:0">Orders wait for ${esc(managerName())} to approve them${isSuper(c)?'. As a Super company, yours are checked first.':'.'}</p></div>
+    <div class="svc-list">${db.services.map(x=>svcRow(x,me())).join('')}</div>`;
+}
+function coSuper(c){
+  if(!isSuper(c)) return `<div class="plan super"><h2>Get Kidz Biz Super</h2><div class="super-price"><b>${superPrice()}</b><span>a month</span></div><ul>${perks().map(x=>`<li>${x[0]}<span class="sub">${esc(x[1])}</span></li>`).join('')}</ul><button class="btn sun" data-action="super-join">Get Super for ${superPrice()} a month</button></div>`;
+  return `<div class="panel"><div class="item-top"><h2>You're on Super</h2><span class="super-badge">Super</span></div><p class="meta">Since ${dateStr(c.super.since)}. Next payment ${superPrice()} on ${dateStr(nextPayment(c))}.</p><p style="margin:0">Your orders are checked first, your jobs go to the top of the jobs board, and you get early access to updates and new services.</p></div>
+  <div class="panel"><h2>Your free website</h2><p class="addr">${esc(siteAddr(c))}</p><p class="meta">It uses the logo, description, products and contact details from <a href="#/dashboard/page">My company page</a>.</p>
+    <div class="actions" style="margin-bottom:24px"><a class="btn primary" href="#/site/${esc(c.slug)}">View my website</a></div>
+    <form data-form="super-site" data-id="${c.id}" novalidate><div class="form-msg"></div><div class="form-grid">
+      <div class="field full"><label for="ss-sub">Web address</label><div class="inline"><input id="ss-sub" name="sub" value="${esc(c.site.sub)}" autocapitalize="off" spellcheck="false" style="max-width:260px"><span class="suffix">.${esc(domain())}</span></div><p class="hint">Lowercase letters, numbers and dashes.</p></div>
+      <div class="field"><label for="ss-col">Website colour</label><input id="ss-col" name="color" type="color" value="${esc(c.site.color)}"></div>
+    </div><button class="btn">Save website</button></form></div>
+  <div class="panel"><h2>Cancel Super</h2><p class="meta">Your website goes offline and you lose priority and early access. Your company page and orders stay as they are.</p><button class="btn small danger" data-action="super-cancel" data-id="${c.id}">Cancel Super</button></div>`;
+}
+function coUpdates(c){
+  const sup=isSuper(c);
+  const vis=db.updates.filter(up=>!up.early||up.released||sup).sort((a,b)=>b.created-a.created);
+  const hidden=db.updates.filter(up=>up.early&&!up.released).length;
+  return `${!sup&&hidden?`<div class="teaser"><p>Super companies have early access to ${plural(hidden,'update')} you can't see yet.</p><a class="btn small sun" href="#/dashboard/super">Get Super</a></div>`:''}
+  <div class="panel"><h2>Updates from Kidz Biz</h2>${vis.length?vis.map(up=>`<div class="item"><div class="item-top"><div><h3>${esc(up.title)}</h3><p class="meta">${dateStr(up.created)}</p></div>${up.early&&!up.released?'<span class="super-badge">Early access</span>':''}</div>${paras(up.body)}</div>`).join(''):'<p class="empty">No updates yet.</p>'}</div>`;
+}
+function coPage(c){
+  return `<div class="panel"><h2>My company page</h2><p class="meta">This is what people see on your Kidz Biz page. ${c.status==='live'?`<a href="#/company/${esc(c.slug)}">View my page</a>`:''}</p>
+    <form data-form="save-company" data-id="${c.id}" novalidate><div class="form-msg"></div>${companyFields(c,{prefix:'cp'})}<button class="btn primary">Save changes</button></form></div>`;
+}
+
+/* ---- Talent ---- */
+function talentDash(u,tab){
+  const mine=db.jobs.filter(j=>j.assignedTo===u.id);
+  const doing=mine.filter(j=>j.status==='assigned').length;
+  const open=db.jobs.filter(j=>j.status==='open'&&!j.applicants.some(a=>a.userId===u.id)).length;
+  const tabs=[['jobs','Find jobs',open],['work','My jobs',doing],['profile','My profile']];
+  const t=tabs.some(x=>x[0]===tab)?tab:'jobs';
+  const fn={jobs:tJobs,work:tWork,profile:tProfile}[t];
+  return dashShell(u,tabs,t,fn(u));
+}
+function tJobs(u){
+  const skills=u.skills||[];
+  const jobs=db.jobs.filter(j=>j.status==='open').sort((a,b)=>(isPriority(b)-isPriority(a))||(skills.includes(b.skill)-skills.includes(a.skill))||(b.created-a.created));
+  return `<div class="panel job-list"><h2>Open jobs</h2>${jobs.length?jobs.map(j=>jobRow(j,u)).join(''):'<p class="empty">No open jobs right now. Check back soon. New jobs appear when companies order services.</p>'}</div>`;
+}
+function tWork(u){
+  const mine=db.jobs.filter(j=>j.assignedTo===u.id);
+  const doing=mine.filter(j=>j.status==='assigned'), checking=mine.filter(j=>j.status==='delivered'), done=mine.filter(j=>j.status==='complete');
+  const applied=db.jobs.filter(j=>j.status==='open'&&j.applicants.some(a=>a.userId===u.id));
+  const co=j=>{const c=companyById(j.companyId);return c?esc(c.name):'A company';};
+  return `<div class="stats">
+      <div class="stat"><b>${money(earned(u.id))}</b><span>earned</span></div>
+      <div class="stat"><b>${done.length}</b><span>${done.length===1?'job':'jobs'} done</span></div>
+      <div class="stat"><b>${applied.length}</b><span>${applied.length===1?'application':'applications'} waiting</span></div>
+    </div>
+    <div class="panel">
+      <h2 class="section-label">Jobs you're doing</h2>
+      ${doing.length?doing.map(j=>`<div class="item"><div class="item-top"><div><h3>${esc(j.title)}</h3><p class="meta">${co(j)}</p></div><span class="price">${money(j.pay)}</span></div><p class="note">${esc(j.brief)}</p><div class="actions"><button class="btn small primary" data-action="deliver" data-id="${j.id}">Mark as delivered</button></div></div>`).join(''):'<p class="empty">Nothing yet. <a href="#/dashboard/jobs">Find a job to apply for</a></p>'}
+      ${checking.length?`<h2 class="section-label">Waiting for the company to check</h2>`+checking.map(j=>`<div class="item"><div class="item-top"><div><h3>${esc(j.title)}</h3><p class="meta">${co(j)}</p></div><span class="price">${money(j.pay)}</span></div>${deliveryBlock(j)}</div>`).join(''):''}
+      ${applied.length?`<h2 class="section-label">Applications</h2>`+applied.map(j=>{const a=j.applicants.find(x=>x.userId===u.id);return `<div class="item"><div class="item-top"><div><h3>${esc(j.title)}</h3><p class="meta">${co(j)}, you applied ${dateStr(a.at)}</p></div><span class="pill sun">Applied</span></div></div>`;}).join(''):''}
+      ${done.length?`<h2 class="section-label">Finished</h2>`+done.map(j=>`<div class="item"><div class="item-top"><div><h3>${esc(j.title)}</h3><p class="meta">${co(j)}, approved ${dateStr(j.paidAt)}</p></div><div class="right"><span class="price">${money(j.pay)}</span><span class="pill grass">Paid</span></div></div></div>`).join(''):''}
+    </div>`;
+}
+function tProfile(u){
+  return `<div class="panel"><h2>My profile</h2><p class="meta">Companies and Kidz Biz see this when you apply for a job.</p>
+    <form data-form="save-profile" novalidate><div class="form-msg"></div><div class="form-grid">
+      <div class="field"><label for="tp-name">Your name</label><input id="tp-name" name="name" value="${esc(u.name)}" required></div>
+      <div class="field"><label for="tp-area">Where you live</label><input id="tp-area" name="area" value="${esc(u.area)}"></div>
+      <div class="field full"><span class="label">What are you good at?</span>${skillChips(u.skills||[],'tp')}</div>
+      <div class="field full"><label for="tp-bio">About you</label><textarea id="tp-bio" name="bio" rows="4">${esc(u.bio)}</textarea></div>
+    </div><button class="btn primary">Save profile</button></form></div>`;
+}
+
+/* ================= Router ================= */
+let lastPath=null;
+function route(){ const h=location.hash.replace(/^#\/?/,''); const i=h.indexOf('?'); const path=i<0?h:h.slice(0,i); const q=new URLSearchParams(i<0?'':h.slice(i+1)); return {parts:path.split('/').filter(Boolean),q,path}; }
+function renderHeader(page){
+  const u=me(); const key=page==='company'?'companies':page;
+  const link=(href,label,k)=>`<li><a href="${href}" ${key===k?'aria-current="page"':''}>${label}</a></li>`;
+  head.innerHTML=`<div class="wrap head-in">
+    <a class="logo" href="#/" aria-label="Kidz Biz home">${smallBlocks()}</a>
+    <button class="menu-btn btn small" data-action="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main"><ul>
+      ${link('#/companies','Companies','companies')}${link('#/services','Services','services')}${link('#/jobs','Jobs','jobs')}${link('#/super','Super','super')}
+      ${u?link('#/dashboard','Dashboard','dashboard')+`<li class="nav-cta"><button class="btn small" data-action="signout">Sign out</button></li>`
+         :link('#/signin','Sign in','signin')+`<li class="nav-cta"><a class="btn small primary" href="#/join">Join</a></li>`}
+    </ul></nav></div>`;
+}
+const TITLES={home:"Kidz Biz | Growing kids' companies",companies:'Companies | Kidz Biz',services:'Services | Kidz Biz',jobs:'Paid jobs | Kidz Biz',super:'Kidz Biz Super',signin:'Sign in | Kidz Biz',join:'Join | Kidz Biz',dashboard:'Dashboard | Kidz Biz'};
+function render(){
+  const {parts,q,path}=route(); const page=parts[0]||'home';
+  let html;
+  switch(page){
+    case 'home': html=viewHome(); break;
+    case 'companies': html=viewCompanies(); break;
+    case 'company': html=viewCompany(parts[1]); break;
+    case 'services': html=viewServices(); break;
+    case 'jobs': html=viewJobs(); break;
+    case 'super': html=viewSuper(); break;
+    case 'site': html=viewSite(parts[1]); break;
+    case 'signin': html=viewSignin(q.get('next')); break;
+    case 'join': html=viewJoin(parts[1]); break;
+    case 'dashboard': html=viewDashboard(parts[1]); break;
+    default: html=viewNotFound();
+  }
+  renderHeader(page);
+  const siteCo=page==='site'?siteCompany(parts[1]):null;
+  document.body.classList.toggle('site-mode',!!siteCo);
+  main.innerHTML=html;
+  if(page==='company'){ const c=db.companies.find(x=>x.slug===parts[1]); document.title=(c?c.name+' | ':'')+'Kidz Biz'; }
+  else if(siteCo) document.title=siteCo.name;
+  else document.title=TITLES[page]||'Kidz Biz';
+  if(path!==lastPath){ if(lastPath!==null){ window.scrollTo(0,0); main.focus({preventScroll:true}); } lastPath=path; }
+}
+function go(hash){ if(location.hash===hash) render(); else location.hash=hash; }
+function commit(msg){ save(); render(); if(msg) toast(msg); }
+
+/* ================= Modal & toast ================= */
+let lastFocus=null;
+function openModal(title,body){
+  lastFocus=document.activeElement;
+  modalRoot.innerHTML=`<div class="overlay" data-action="overlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><button class="x" data-action="close-modal" aria-label="Close">×</button><h2 id="m-title">${title}</h2>${body}</div></div>`;
+  document.body.style.overflow='hidden';
+  const f=modalRoot.querySelector('input:not([type=hidden]),textarea,select,button:not(.x)')||modalRoot.querySelector('.x'); if(f) f.focus();
+}
+function closeModal(){ if(!modalRoot.innerHTML) return; modalRoot.innerHTML=''; document.body.style.overflow=''; if(lastFocus&&document.contains(lastFocus)) lastFocus.focus(); }
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),3600); }
+function formError(form,msg){ const m=form.querySelector('.form-msg'); if(m){ m.innerHTML=`<p class="form-error" role="alert">${esc(msg)}</p>`; m.scrollIntoView({block:'nearest',behavior:'smooth'}); } else toast(msg); }
+function confirmBox(title,text,action,id,label){ openModal(title,`<p>${text}</p><div class="actions"><button class="btn danger" data-action="${action}" data-id="${id||''}">${label}</button><button class="btn" data-action="close-modal">Keep it</button></div>`); }
+
+/* ================= Logo reading ================= */
+function readLogo(file){
+  return new Promise((res,rej)=>{
+    if(!file||!file.size) return res(null);
+    if(!/^image\//.test(file.type)) return rej(new Error('That file isn’t an image. Choose a PNG, JPG or SVG.'));
+    const r=new FileReader();
+    r.onerror=()=>rej(new Error('That file couldn’t be read. Try another one.'));
+    r.onload=()=>{
+      if(file.type==='image/svg+xml'){ return res(r.result); }
+      const img=new Image();
+      img.onload=()=>{ const max=420, s=Math.min(1,max/Math.max(img.width,img.height)); const cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(img.width*s)); cv.height=Math.max(1,Math.round(img.height*s)); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); res(cv.toDataURL('image/png')); };
+      img.onerror=()=>rej(new Error('That image couldn’t be read. Try a PNG or JPG.'));
+      img.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+async function companyFromForm(form,fd,c){
+  const name=String(fd.get('name')||'').trim();
+  if(!name) throw new Error('Add the company name.');
+  const site=String(fd.get('website')||'').trim();
+  const website=site?safeUrl(site):'';
+  if(site&&!website) throw new Error('That website address doesn’t look right. Try something like yourcompany.co.uk.');
+  let logo=c&&c.logo||'';
+  const file=form.querySelector('input[name=logoFile]').files[0];
+  const lu=String(fd.get('logoUrl')||'').trim();
+  if(file) logo=await readLogo(file);
+  else if(lu){ const ok=safeUrl(lu); if(!ok) throw new Error('That logo link doesn’t look right. It should start with https://'); logo=ok; }
+  return {name,website,logo,tagline:String(fd.get('tagline')||'').trim(),category:String(fd.get('category')||'Other'),
+    description:String(fd.get('description')||'').trim(),note:String(fd.get('note')||'').trim(),
+    products:parseProducts(fd.get('products')),contact:String(fd.get('contact')||'').trim()};
+}
+const emailTaken=e=>db.users.some(x=>x.email.toLowerCase()===e.toLowerCase());
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+/* ================= Actions ================= */
+const actions={
+  menu(d,el){ const n=$('#site-nav'); const open=n.classList.toggle('open'); el.setAttribute('aria-expanded',open); },
+  overlay(d,el,e){ if(e.target===el) closeModal(); },
+  'close-modal'(){ closeModal(); },
+  signout(){ sessionId=null; store.del(SKEY); go('#/'); toast('Signed out.'); },
+  demo(d){ const u=db.users.find(x=>x.email===d.email); if(!u){ toast('That demo account was removed. Reset the data to bring it back.'); return; } sessionId=u.id; store.set(SKEY,u.id); go('#/dashboard'); toast('Signed in as '+u.name+'.'); },
+  order(d){
+    const u=me(); if(!u||u.role!=='company'){ go('#/signin?next=services'); return; }
+    const c=companyById(u.companyId); if(!c||c.status!=='live'){ toast('You can order once your company is approved.'); return; }
+    const s=serviceById(d.id); if(!s) return;
+    if(s.early&&!isSuper(c)){ go('#/dashboard/super'); return; }
+    openModal(`Order ${esc(s.name.toLowerCase())}`,`<p>${esc(s.desc)}</p>
+      <form data-form="order" data-id="${s.id}" novalidate><div class="form-msg"></div><div class="form-grid">
+        <div class="field"><label for="o-qty">How many</label><input id="o-qty" name="qty" type="number" min="1" max="20" value="1" inputmode="numeric" required></div>
+        <div class="field"><span class="label">Total</span><p class="price" id="o-total" style="margin-top:12px">${money(s.price)}</p></div>
+        <div class="field full"><label for="o-notes">What do you need?</label><textarea id="o-notes" name="notes" rows="4" placeholder="For example: a video of our new kit being built and raced, for Instagram."></textarea><p class="hint">This becomes the brief for the person who does the job.</p></div>
+      </div><button class="btn primary">Send order</button></form>`);
+  },
+  apply(d){
+    const u=me(); if(!u||u.role!=='talent'){ go('#/join/talent'); return; }
+    const j=byId(db.jobs,d.id); if(!j||j.status!=='open') return; const c=companyById(j.companyId);
+    openModal('Apply for this job',`<h3 style="font-size:1.2rem">${esc(j.title)}</h3><p class="meta">${c?esc(c.name)+', ':''}${money(j.pay)}</p><p class="note">${esc(j.brief)}</p>
+      <form data-form="apply" data-id="${j.id}"><div class="field"><label for="ap-note">Why are you right for this job?</label><textarea id="ap-note" name="note" rows="4" placeholder="What you'd do, and anything you've done like it before."></textarea></div><button class="btn primary">Send application</button></form>`);
+  },
+  deliver(d){
+    const j=byId(db.jobs,d.id); if(!j) return;
+    openModal('Mark as delivered',`<p class="meta">${esc(j.title)}</p>
+      <form data-form="deliver" data-id="${j.id}" novalidate><div class="form-msg"></div>
+        <div class="field"><label for="dl-note">What did you do?</label><textarea id="dl-note" name="note" rows="4" required placeholder="For example: 45 second video, edited with music and captions."></textarea></div>
+        <div class="field"><label for="dl-link">Link to the work (optional)</label><input id="dl-link" name="link" inputmode="url" placeholder="A Google Drive, Dropbox or WeTransfer link"></div>
+        <button class="btn primary">Mark as delivered</button></form>`);
+  },
+  'assign-job'(d){ const j=byId(db.jobs,d.id), p=userById(d.user); if(!j||!p) return; j.status='assigned'; j.assignedTo=p.id; j.assignedAt=Date.now(); commit(`Job given to ${p.name}.`); },
+  'approve-work'(d){ const j=byId(db.jobs,d.id); if(!j||j.status!=='delivered') return; j.status='complete'; j.paidAt=Date.now(); const p=userById(j.assignedTo); commit(`Work approved. ${p?first(p.name)+' is':'They are'} marked as paid ${money(j.pay)}.`); },
+  'cancel-job'(d){ confirmBox('Cancel this job?','The job comes off the jobs board and the order is cancelled.','confirm-cancel-job',d.id,'Cancel job'); },
+  'confirm-cancel-job'(d){ const j=byId(db.jobs,d.id); if(!j) return closeModal(); j.status='cancelled'; const o=byId(db.orders,j.orderId); if(o) o.status='cancelled'; closeModal(); commit('Job cancelled.'); },
+  'decline-order'(d){ const o=byId(db.orders,d.id); if(!o) return; o.status='declined'; commit('Order declined.'); },
+  'decline-company'(d){ confirmBox('Decline this company?','Their sign-up and login will be removed.','confirm-decline-company',d.id,'Decline'); },
+  'confirm-decline-company'(d){ removeCompany(d.id); closeModal(); commit('Company declined.'); },
+  'toggle-company'(d){ const c=companyById(d.id); if(!c) return; c.status=c.status==='live'?'hidden':'live'; commit(c.status==='live'?`${c.name} is on the site.`:`${c.name} is hidden from the site.`); },
+  'remove-company'(d){ const c=companyById(d.id); if(!c) return; confirmBox(`Remove ${esc(c.name)}?`,'This removes the company page, its orders and jobs, and its login. You can’t undo this.','confirm-remove-company',d.id,'Remove company'); },
+  'confirm-remove-company'(d){ const c=companyById(d.id); removeCompany(d.id); closeModal(); commit(c?`${c.name} removed.`:'Removed.'); },
+  'edit-company'(d){ const c=companyById(d.id); if(!c) return; openModal(`Edit ${esc(c.name)}`,`<form data-form="save-company" data-id="${c.id}" novalidate><div class="form-msg"></div>${companyFields(c,{prefix:'ec'})}<button class="btn primary">Save changes</button></form>`); },
+  'remove-service'(d){ const s=serviceById(d.id); if(!s) return; confirmBox(`Remove ${esc(s.name)}?`,'Companies won’t be able to order it any more. Existing orders aren’t affected.','confirm-remove-service',d.id,'Remove service'); },
+  'confirm-remove-service'(d){ db.services=db.services.filter(s=>s.id!==d.id); closeModal(); commit('Service removed.'); },
+  'approve-company'(d){ const c=companyById(d.id); if(!c) return; c.status='live'; commit(`${c.name} is live on Kidz Biz.`); },
+  'super-join'(){ const u=me(); const c=u&&companyById(u.companyId); if(!c) return;
+    openModal('Get Kidz Biz Super',`<div class="super-price"><b style="color:var(--ink)">${superPrice()}</b><span>a month</span></div><ul>${perks().map(x=>`<li><b>${x[0]}.</b> ${esc(x[1])}</li>`).join('')}</ul><p class="meta">This prototype doesn\u2019t take payments, so Super starts straight away. When the site is live, this is where the monthly payment is set up.</p><div class="actions"><button class="btn primary" data-action="confirm-super-join">Start Super</button><button class="btn" data-action="close-modal">Not now</button></div>`); },
+  'confirm-super-join'(){ const u=me(); const c=u&&companyById(u.companyId); if(!c) return closeModal(); startSuper(c); closeModal(); save(); go('#/dashboard/super'); toast(`You\u2019re on Super. Your website is at ${siteAddr(c)}.`); },
+  'super-cancel'(d){ const c=companyById(d.id); if(!c) return; confirmBox('Cancel Super?',`Your website at ${esc(siteAddr(c))} goes offline, and you lose priority and early access.`,'confirm-super-cancel',c.id,'Cancel Super'); },
+  'mgr-super'(d){ const c=companyById(d.id); if(!c) return;
+    if(isSuper(c)) confirmBox(`End Super for ${esc(c.name)}?`,'Their website goes offline and they lose priority and early access.','confirm-super-cancel',c.id,'End Super');
+    else { startSuper(c); commit(`${c.name} is on Super. Their website is at ${siteAddr(c)}.`); } },
+  'confirm-super-cancel'(d){ const c=companyById(d.id); if(!c) return closeModal(); c.super=null; closeModal(); const u=me(); commit(u&&u.role==='manager'?`Super ended for ${c.name}.`:'Super cancelled. Your website is offline.'); },
+  'release-update'(d){ const up=byId(db.updates,d.id); if(!up) return; up.released=true; up.releasedAt=Date.now(); commit('Released to everyone.'); },
+  'delete-update'(d){ const up=byId(db.updates,d.id); if(!up) return; confirmBox(`Delete \u201C${esc(up.title)}\u201D?`,'Companies won\u2019t see it any more.','confirm-delete-update',up.id,'Delete update'); },
+  'confirm-delete-update'(d){ db.updates=db.updates.filter(x=>x.id!==d.id); closeModal(); commit('Update deleted.'); },
+  'ms-scroll'(d){ const el=document.getElementById(d.to); if(el) el.scrollIntoView({behavior:'smooth'}); },
+  reset(){ confirmBox('Reset all data?','Every company, order, job and account you’ve added in this browser will be deleted.','confirm-reset','','Reset all data'); },
+  'confirm-reset'(){ db=seed(); sessionId='u_marco'; store.set(SKEY,sessionId); closeModal(); commit('Data reset.'); }
+};
+function removeCompany(id){
+  const jobIds=db.jobs.filter(j=>j.companyId===id).map(j=>j.id);
+  db.jobs=db.jobs.filter(j=>!jobIds.includes(j.id));
+  db.orders=db.orders.filter(o=>o.companyId!==id);
+  db.users=db.users.filter(u=>u.companyId!==id);
+  db.companies=db.companies.filter(c=>c.id!==id);
+}
+
+/* ================= Forms ================= */
+const forms={
+  signin(f,fd){
+    const email=String(fd.get('email')||'').trim().toLowerCase(), pw=String(fd.get('password')||'');
+    if(!email||!pw) return formError(f,'Enter your email and password.');
+    const u=db.users.find(x=>x.email.toLowerCase()===email&&x.password===pw);
+    if(!u) return formError(f,'That email and password don’t match an account. Check them and try again.');
+    sessionId=u.id; store.set(SKEY,u.id);
+    const next=String(fd.get('next')||''); go(next&&/^[a-z]+$/.test(next)?'#/'+next:'#/dashboard'); toast('Signed in as '+u.name+'.');
+  },
+  'join-company'(f,fd){
+    const g=k=>String(fd.get(k)||'').trim();
+    if(!g('company')) return formError(f,'Add your company name.');
+    if(!g('description')) return formError(f,'Tell us what your company does.');
+    if(!g('name')) return formError(f,'Add your name.');
+    if(!validEmail(g('email'))) return formError(f,'Enter a valid email address.');
+    if(emailTaken(g('email'))) return formError(f,'There’s already an account with that email. Sign in instead.');
+    if(g('password').length<6) return formError(f,'Choose a password with at least 6 characters.');
+    const site=g('website'), website=site?safeUrl(site):'';
+    if(site&&!website) return formError(f,'That website address doesn’t look right. Try something like yourcompany.co.uk.');
+    const c={id:uid('c'),name:g('company'),slug:uniqueSlug(g('company')),website,logo:'',tagline:'',category:g('category')||'Other',description:g('description'),note:'',products:[],contact:g('email'),status:'pending',created:Date.now(),super:null,site:null};
+    const u={id:uid('u'),role:'company',name:g('name'),email:g('email'),password:g('password'),companyId:c.id,created:Date.now()};
+    db.companies.push(c); db.users.push(u); sessionId=u.id; store.set(SKEY,u.id); save();
+    go('#/dashboard'); toast('Sent for approval. We’ll check your company soon.');
+  },
+  'join-talent'(f,fd){
+    const g=k=>String(fd.get(k)||'').trim(); const skills=fd.getAll('skills');
+    if(!g('name')) return formError(f,'Add your name.');
+    if(!skills.length) return formError(f,'Pick at least one thing you’re good at.');
+    if(!validEmail(g('email'))) return formError(f,'Enter a valid email address.');
+    if(emailTaken(g('email'))) return formError(f,'There’s already an account with that email. Sign in instead.');
+    if(g('password').length<6) return formError(f,'Choose a password with at least 6 characters.');
+    if(!fd.get('adult')) return formError(f,'You need to be 18 or over to make a profile.');
+    const u={id:uid('u'),role:'talent',name:g('name'),email:g('email'),password:g('password'),skills,area:g('area'),bio:g('bio'),created:Date.now()};
+    db.users.push(u); sessionId=u.id; store.set(SKEY,u.id); save();
+    go('#/dashboard/jobs'); toast('Profile made. Here are the jobs you can apply for.');
+  },
+  async 'add-company'(f,fd){
+    try{
+      const data=await companyFromForm(f,fd,null);
+      const le=String(fd.get('loginEmail')||'').trim(), lp=String(fd.get('loginPassword')||'');
+      if(le||lp){
+        if(!validEmail(le)) throw new Error('Enter a valid login email, or leave both login boxes empty.');
+        if(emailTaken(le)) throw new Error('There’s already an account with that login email.');
+        if(lp.length<6) throw new Error('The login password needs at least 6 characters.');
+      }
+      const c=Object.assign({id:uid('c'),slug:uniqueSlug(data.name),status:'live',created:Date.now(),super:null,site:null},data);
+      db.companies.push(c);
+      if(fd.get('super')) startSuper(c);
+      if(le) db.users.push({id:uid('u'),role:'company',name:c.name,email:le,password:lp,companyId:c.id,created:Date.now()});
+      commit(`${c.name} added to the site.`);
+    }catch(e){ formError(f,e.message); }
+  },
+  async 'save-company'(f,fd){
+    const c=companyById(f.dataset.id); if(!c) return;
+    try{
+      const data=await companyFromForm(f,fd,c);
+      if(data.name!==c.name) c.slug=uniqueSlug(data.name,c.id);
+      Object.assign(c,data); closeModal(); commit('Changes saved.');
+    }catch(e){ formError(f,e.message); }
+  },
+  order(f,fd){
+    const u=me(); const c=u&&companyById(u.companyId); const s=serviceById(f.dataset.id); if(!c||!s) return;
+    const qty=Math.round(+fd.get('qty'));
+    if(!(qty>=1&&qty<=20)) return formError(f,'Choose how many, from 1 to 20.');
+    const total=s.price*qty;
+    if(s.early&&!isSuper(c)) return formError(f,'This service is in early access for Super companies.');
+    db.orders.push({id:uid('o'),companyId:c.id,serviceId:s.id,serviceName:s.name,price:s.price,qty,total,notes:String(fd.get('notes')||'').trim(),status:'pending',created:Date.now()});
+    closeModal(); save();
+    if(route().parts[0]!=='dashboard') go('#/dashboard'); else render();
+    toast(`Order sent. ${managerName()} will approve it.`);
+  },
+  'approve-order'(f,fd){
+    const o=byId(db.orders,f.dataset.id); if(!o||o.status!=='pending') return;
+    const pay=Math.round((+fd.get('pay'))*100)/100; if(!(pay>=0)) return toast('Enter the pay in pounds.');
+    const c=companyById(o.companyId); const s=serviceById(o.serviceId);
+    const j={id:uid('j'),orderId:o.id,companyId:o.companyId,title:`${o.serviceName}${o.qty>1?` (${o.qty})`:''} for ${c?c.name:'a company'}`,brief:o.notes||(s?s.desc:o.serviceName),skill:s?s.skill:'Other',pay,status:'open',applicants:[],created:Date.now()};
+    db.jobs.push(j); o.status='approved'; o.jobId=j.id;
+    commit('Order approved. The job is on the jobs board.');
+  },
+  apply(f,fd){
+    const u=me(); const j=byId(db.jobs,f.dataset.id); if(!u||!j) return;
+    if(!j.applicants.some(a=>a.userId===u.id)) j.applicants.push({userId:u.id,note:String(fd.get('note')||'').trim(),at:Date.now()});
+    closeModal(); commit(`Application sent. ${managerName()} will choose who does the job.`);
+  },
+  deliver(f,fd){
+    const j=byId(db.jobs,f.dataset.id); if(!j) return;
+    const note=String(fd.get('note')||'').trim(), link=String(fd.get('link')||'').trim();
+    if(!note) return formError(f,'Say what you did, so the company knows what to check.');
+    if(link&&!safeUrl(link)) return formError(f,'That link doesn’t look right. It should start with https://');
+    j.status='delivered'; j.delivery={note,link,at:Date.now()};
+    closeModal(); commit('Marked as delivered. The company will check it.');
+  },
+  'save-profile'(f,fd){
+    const u=me(); if(!u) return; const name=String(fd.get('name')||'').trim(); const skills=fd.getAll('skills');
+    if(!name) return formError(f,'Add your name.');
+    if(!skills.length) return formError(f,'Pick at least one thing you’re good at.');
+    u.name=name; u.area=String(fd.get('area')||'').trim(); u.bio=String(fd.get('bio')||'').trim(); u.skills=skills;
+    commit('Profile saved.');
+  },
+  'save-service'(f,fd){
+    const s=serviceById(f.dataset.id); if(!s) return; const price=Math.round(+fd.get('price'));
+    const name=String(fd.get('name')||'').trim(); if(!name) return toast('Give the service a name.'); if(!(price>=0)) return toast('Enter a price in pounds.');
+    Object.assign(s,{name,price,skill:String(fd.get('skill')),desc:String(fd.get('desc')||'').trim(),early:!!fd.get('early')}); commit(`${name} saved.`);
+  },
+  'add-service'(f,fd){
+    const name=String(fd.get('name')||'').trim(), price=Math.round(+fd.get('price'));
+    if(!name) return toast('Give the service a name.'); if(!(price>=0)) return toast('Enter a price in pounds.');
+    db.services.push({id:uid('s'),name,price,skill:String(fd.get('skill')),desc:String(fd.get('desc')||'').trim(),early:!!fd.get('early')}); commit(`${name} added.`);
+  },
+  'super-site'(f,fd){
+    const c=companyById(f.dataset.id); if(!c||!c.site) return;
+    const sub=String(fd.get('sub')||'').trim().toLowerCase(), color=String(fd.get('color')||'');
+    if(!/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(sub)) return formError(f,'Use lowercase letters, numbers and dashes for the web address, starting and ending with a letter or number.');
+    if(RESERVED.includes(sub)||db.companies.some(x=>x.id!==c.id&&x.site&&x.site.sub===sub)) return formError(f,`${sub}.${domain()} is taken. Try another address.`);
+    c.site={sub,color:/^#[0-9a-f]{6}$/i.test(color)?color:c.site.color};
+    commit(`Website saved. Your address is ${siteAddr(c)}.`);
+  },
+  'post-update'(f,fd){
+    const title=String(fd.get('title')||'').trim(), body=String(fd.get('body')||'').trim(), early=!!fd.get('early');
+    if(!title) return formError(f,'Give the update a title.');
+    if(!body) return formError(f,'Say what\u2019s new.');
+    db.updates.push({id:uid('up'),title,body,early,released:!early,created:Date.now()});
+    commit(early?'Posted. Super companies can see it now.':'Posted to every company.');
+  },
+  'super-settings'(f,fd){
+    const price=Math.round((+fd.get('price'))*100)/100, dom=String(fd.get('domain')||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+    if(!(price>=0)) return formError(f,'Enter the price in pounds.');
+    if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dom)) return formError(f,'Enter a domain like kidzbiz.co.uk.');
+    db.settings.superPrice=price; db.settings.domain=dom; commit('Super settings saved.');
+  },
+  settings(f,fd){ const v=Math.round(+fd.get('share')); if(!(v>=0&&v<=100)) return toast('Enter a number from 0 to 100.'); db.settings.talentShare=v; commit('Saved.'); }
+};
+
+/* ================= Events ================= */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]'); if(!el) return;
+  const fn=actions[el.dataset.action]; if(!fn) return;
+  if(el.dataset.action==='overlay'){ fn(el.dataset,el,e); return; }
+  e.preventDefault(); fn(el.dataset,el,e);
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]'); if(!f) return; e.preventDefault();
+  const fn=forms[f.dataset.form]; if(fn) fn(f,new FormData(f));
+});
+document.addEventListener('input',e=>{
+  const f=e.target.form; if(!f||f.dataset.form!=='order') return;
+  const s=serviceById(f.dataset.id); const q=Math.max(0,Math.round(+f.qty.value)||0); const t=$('#o-total'); if(s&&t) t.textContent=money(s.price*q);
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&modalRoot.innerHTML) closeModal(); });
+window.addEventListener('hashchange',()=>{ closeModal(); render(); });
+window.addEventListener('storage',e=>{ if(e.key===KEY){ const d=load(); if(d){ db=d; render(); } } });
+
+$('#year').textContent=new Date().getFullYear();
+$('#foot-logo').innerHTML=smallBlocks();
+render();
+})();
+</script>
+</body>
+</html>
